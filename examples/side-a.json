@@ -1,0 +1,57 @@
+{
+  "data": {
+    "title": "Side A",
+    "measure": "Playing time elapsed",
+    "cues": [
+      {
+        "headline": "Side A",
+        "caption": "Twenty minutes",
+        "value": 0
+      },
+      {
+        "headline": "First light",
+        "caption": "Track one",
+        "value": 20
+      },
+      {
+        "headline": "Low tide",
+        "caption": "Track two",
+        "value": 45
+      },
+      {
+        "headline": "After hours",
+        "caption": "Track three",
+        "value": 70
+      },
+      {
+        "headline": "Last train",
+        "caption": "Track four",
+        "value": 100
+      }
+    ],
+    "palette": "vinyl",
+    "emphasis": "last"
+  },
+  "source": "Fictional track list · Values show the share of playing time elapsed by the end of each track.",
+  "modes": [
+    "cinematic",
+    "editorial",
+    "explanatory",
+    "spatial",
+    "hybrid"
+  ],
+  "start": "cinematic",
+  "durations": [
+    1350,
+    950,
+    1150,
+    1250
+  ],
+  "notes": [
+    "Introduce the idea of sequencing one side of an album. The tracks are imaginary.",
+    "Four minutes in, the opening track has used one fifth of the available time.",
+    "A five-minute second track takes us just short of halfway.",
+    "The third track leaves six minutes for the ending.",
+    "The longest track closes the side. Invite the audience to suggest a different order."
+  ]
+}
