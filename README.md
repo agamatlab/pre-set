@@ -2,6 +2,42 @@
 
 Build and rehearse animated presentations offline with **Stillpoint Studio**. Each click moves time to the next resting frame. You set the pace and can go backward at any point.
 
+Watch the curve shorten to its last point. That point becomes the card from the opening scene.
+
+![The cost curve retracts into its endpoint, which widens into a blue payment card](docs/previews/finale.gif)
+
+<details>
+<summary>Checkout · How six bars become one card</summary>
+
+Two targets give way to a day of transactions. The gaps close as the corners round, then a receipt reveals the reporting delay.
+
+![Two percentage dials give way to six bars, a card and a receipt](docs/previews/checkout.gif)
+
+[Read the transition decisions](research/reviews/checkout.md)
+</details>
+
+<details>
+<summary>Research · Can you follow the gold bar?</summary>
+
+Keep track of the second bar as the highlight disappears. Which slice does it become?
+
+![An illustrated eye reveals a bar chart that transforms into a ring chart](docs/previews/tracking.gif)
+
+[Read the experiment notes](research/Paper-notes.md)
+</details>
+
+<details>
+<summary>Music · From waveform to elapsed time</summary>
+
+The waveform inside the record becomes a measure of how much of Side A has played.
+
+![A waveform inside a record unfolds into a time indicator for the first track](docs/previews/music.gif)
+
+[Compare the five visual treatments](Proof.png)
+</details>
+
+## Open Studio
+
 After a fresh checkout, run `npm run build` with Node.js 20 or newer to generate the offline HTML files. Open them from disk. The [contributor guide](CONTRIBUTING.md) covers installation, verification and video export.
 
 Open `Stillpoint.html` for Studio, `Research.html` for the academic example or `Side-A.html` for the music study.
