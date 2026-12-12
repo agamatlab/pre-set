@@ -1,0 +1,94 @@
+{
+  "N": 112122,
+  "F": 156,
+  "L": 111966,
+  "goal": 155,
+  "limit": 1119,
+  "cases": [
+    [
+      142,
+      988
+    ],
+    [
+      142,
+      714
+    ],
+    [
+      143,
+      822
+    ],
+    [
+      144,
+      943
+    ]
+  ],
+  "blocks": [
+    [
+      24,
+      34,
+      89,
+      7284
+    ],
+    [
+      28,
+      18,
+      50,
+      6880
+    ],
+    [
+      32,
+      16,
+      189,
+      23762
+    ],
+    [
+      36,
+      23,
+      250,
+      26098
+    ],
+    [
+      40,
+      39,
+      203,
+      26402
+    ],
+    [
+      44,
+      14,
+      162,
+      21540
+    ]
+  ],
+  "curve": {
+    "142": 168,
+    "143": 199,
+    "144": 258,
+    "145": 338,
+    "146": 448,
+    "147": 587,
+    "148": 726,
+    "149": 949,
+    "150": 1196,
+    "151": 1441,
+    "152": 1664,
+    "153": 1911,
+    "154": 2433,
+    "155": 3047,
+    "156": 5213
+  },
+  "maximum": 149,
+  "stability": {
+    "141": 35,
+    "142": 965
+  },
+  "hashes": {
+    "ulb_checkout99_pairs_stream.json": "dce7776fd11d98dd27642a4c4f40fad238aa46fcfc89a1e6e04e5d06ee9c6825",
+    "ulb_checkout99_rank_stream.json": "23dff07693230ce8f5e18cc27a387d116807154c7b8d5bd14e9b80619f81327f",
+    "ulb_checkout99_agreement_stream.json": "09fba84697577307d02d5e2a9d9dc317d6509a43d5dbb0f63df31f375d3d205b",
+    "ulb_checkout99_rank_agreement.json": "83d1588717f6b0cf71e49abbca636b1c5d3fc136949dbaa963e8bcf7aa86c6bd",
+    "ulb_checkout99_confirmation_stream.json": "b199d65664dee283ff64ce8ff088e96f255947dda396549d40f7042cc831dca0",
+    "ulb_checkout99_key_bound.json": "6c26d06ae1214f9d32e301c391944d202d7f76e4ac001cb6db5a580bb52894c4",
+    "ulb_checkout99_pairs_stability.json": "7c99d8c5ca1e53839197510cbc439f05530d80c97bd00c6cd291b11de0a549aa"
+  }
+}
