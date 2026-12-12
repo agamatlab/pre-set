@@ -1,0 +1,19 @@
+{
+  "data": {
+    "title": "Sample failures around calibration",
+    "n": 40,
+    "counts": [12, 4]
+  },
+  "modes": ["grouped", "staggered"],
+  "start": "grouped",
+  "entranceMs": 0,
+  "replay": "transition",
+  "source": "Illustrative lab counts. No control group.",
+  "notes": [
+    "Twelve of forty samples failed before calibration. Predict how many failed afterward.",
+    "Four of forty failed afterward. The observed rate fell by twenty percentage points.",
+    "We have no control group. What else might explain the difference?"
+  ],
+  "durations": [900, 900],
+  "cueTitles": ["Before calibration", "After calibration", "What else changed?"]
+}

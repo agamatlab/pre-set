@@ -8,10 +8,11 @@
   },
   "scripts": {
     "new": "node scripts/new.mjs",
-    "build": "node scripts/build.mjs examples/side-a.json Side-A.html",
+    "build": "node scripts/build.mjs examples/side-a.json Side-A.html && node scripts/build.mjs examples/tracking.json Research.html && node scripts/build.mjs examples/calibration.json Calibration.html --audience && node scripts/build.mjs examples/invoice.json research/Invoice.html && node scripts/illustration.mjs",
     "deck": "node scripts/build.mjs",
-    "test": "npm run build && npm run test:core && node scripts/check.cjs Side-A.html && node scripts/check-motion.cjs",
+    "test": "npm run build && npm run test:core && npm run test:examples",
     "test:core": "node --test tests/core.test.cjs",
+    "test:examples": "node scripts/check.cjs Side-A.html && node scripts/check.cjs Research.html && node scripts/check.cjs Calibration.html && node scripts/check.cjs research/Invoice.html && node scripts/check.cjs research/Illustration.html && node scripts/check-motion.cjs",
     "browser": "node scripts/browser.cjs"
   },
   "devDependencies": {

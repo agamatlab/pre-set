@@ -1,0 +1,20 @@
+{
+  "data": {
+    "title": "The second invoice",
+    "cues": [
+      {"headline": "Would you pay it?", "caption": "An invoice from a familiar supplier."},
+      {"headline": "Same amount.", "caption": "Even the invoice numbers match."},
+      {"headline": "Different account.", "caption": "The second copy redirects the payment."}
+    ]
+  },
+  "modes": ["invoice"],
+  "start": "invoice",
+  "entranceMs": 0,
+  "source": "Original illustration. All names, amounts and account endings are fictional.",
+  "notes": [
+    "The supplier has sent this invoice before. Someone has sent a second version. Which detail would you check?",
+    "Here are the two copies. The original is on the left. What changed?",
+    "The account endings differ. In this invented story the second copy is fraudulent. A discrepancy by itself would not prove fraud."
+  ],
+  "durations": [1800, 970]
+}

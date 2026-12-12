@@ -1,0 +1,274 @@
+{
+  "data": {
+    "title": "Can you keep up?",
+    "palette": "retina",
+    "emphasis": "plain",
+    "cues": [
+      {
+        "layout": "optics",
+        "headline": "Can you keep up?",
+        "caption": "What happens when a chart changes shape?",
+        "citation": "Jeffrey Heer and George Robertson, 2007",
+        "value": 0,
+        "shot": 0,
+        "emphasisWords": 2
+      },
+      {
+        "layout": "optics",
+        "headline": "Follow the gold bar.",
+        "caption": "Keep watching when the color fades.",
+        "citation": "Illustration with one target and eight values",
+        "value": 0,
+        "shot": 1,
+        "emphasisWords": 2
+      },
+      {
+        "layout": "optics",
+        "headline": "Which slice was it?",
+        "caption": "Point to where you think it landed.",
+        "citation": "Illustration with one target and eight values",
+        "value": 0,
+        "shot": 2,
+        "emphasisWords": 2
+      },
+      {
+        "layout": "optics",
+        "headline": "Lower left.",
+        "caption": "The bar held 13% of the total. So does this slice.",
+        "citation": "Illustration with one target and eight values",
+        "value": 0,
+        "shot": 3
+      },
+      {
+        "layout": "optics",
+        "headline": "How far off?",
+        "caption": "The gap between the target and the click measures the miss.",
+        "citation": "Illustrative distance in pixels",
+        "value": 0,
+        "shot": 4
+      },
+      {
+        "layout": "optics",
+        "headline": "Two targets at once.",
+        "caption": "24 people each completed 288 trials.",
+        "citation": "Heer & Robertson (2007), Experiment 1",
+        "value": 0,
+        "shot": 5,
+        "emphasisWords": 2
+      },
+      {
+        "layout": "optics",
+        "headline": "One smooth move.",
+        "caption": "The chart changes scale and the point moves at the same time.",
+        "citation": "Illustrative paths for a change over time",
+        "value": 0,
+        "shot": 7
+      },
+      {
+        "layout": "optics",
+        "headline": "Or two steps?",
+        "caption": "First the axes rescale. Then the point moves to its new value.",
+        "citation": "Illustrative paths for a change over time",
+        "value": 0,
+        "shot": 8
+      },
+      {
+        "layout": "compare",
+        "headline": "Where did people lose track?",
+        "caption": "After an instant cut, the largest misses came from scatterplots.",
+        "citation": "Heer & Robertson (2007), Fig. 6. Means and whiskers estimated from the published graph.",
+        "value": 0,
+        "phase": 0,
+        "series": "Mean error in pixels,Instant cut,Direct motion,Staged motion\nRing with labels,64,29,23\nRing without labels,102,29,26\nGrouped bars,30,18,15\nSort with labels,56,35,26\nSort without labels,63,26,24\nPoints to bars,205,83,74\nZoom and filter,177,19,15\nChange over time,195,50,69",
+        "original": "Mean error in pixels,Instant cut,Direct motion,Staged motion\nRing with labels,64,29,23\nRing without labels,102,29,26\nGrouped bars,30,18,15\nSort with labels,56,35,26\nSort without labels,63,26,24\nPoints to bars,205,83,74\nZoom and filter,177,19,15\nChange over time,195,50,69",
+        "whiskers": [
+          [
+            4.76,
+            2.38,
+            1.19
+          ],
+          [
+            4.76,
+            2.38,
+            2.38
+          ],
+          [
+            1.19,
+            1.19,
+            1.19
+          ],
+          [
+            3.57,
+            3.57,
+            2.38
+          ],
+          [
+            3.57,
+            2.38,
+            2.38
+          ],
+          [
+            9.52,
+            4.76,
+            4.76
+          ],
+          [
+            8.33,
+            2.38,
+            1.19
+          ],
+          [
+            7.14,
+            4.76,
+            4.76
+          ]
+        ]
+      },
+      {
+        "layout": "compare",
+        "headline": "Motion reduced error in all eight cases.",
+        "caption": "When points became bars, the average miss fell from about 205 pixels to 83.",
+        "citation": "Heer & Robertson (2007), Fig. 6. Means and whiskers estimated from the published graph.",
+        "value": 0,
+        "phase": 1,
+        "series": "Mean error in pixels,Instant cut,Direct motion,Staged motion\nRing with labels,64,29,23\nRing without labels,102,29,26\nGrouped bars,30,18,15\nSort with labels,56,35,26\nSort without labels,63,26,24\nPoints to bars,205,83,74\nZoom and filter,177,19,15\nChange over time,195,50,69",
+        "original": "Mean error in pixels,Instant cut,Direct motion,Staged motion\nRing with labels,64,29,23\nRing without labels,102,29,26\nGrouped bars,30,18,15\nSort with labels,56,35,26\nSort without labels,63,26,24\nPoints to bars,205,83,74\nZoom and filter,177,19,15\nChange over time,195,50,69",
+        "whiskers": [
+          [
+            4.76,
+            2.38,
+            1.19
+          ],
+          [
+            4.76,
+            2.38,
+            2.38
+          ],
+          [
+            1.19,
+            1.19,
+            1.19
+          ],
+          [
+            3.57,
+            3.57,
+            2.38
+          ],
+          [
+            3.57,
+            2.38,
+            2.38
+          ],
+          [
+            9.52,
+            4.76,
+            4.76
+          ],
+          [
+            8.33,
+            2.38,
+            1.19
+          ],
+          [
+            7.14,
+            4.76,
+            4.76
+          ]
+        ]
+      },
+      {
+        "layout": "compare",
+        "headline": "When did staging help?",
+        "caption": "Staging helped with zooming. Direct motion worked better for changes over time.",
+        "citation": "Heer & Robertson (2007), Fig. 6. Means and whiskers estimated from the published graph.",
+        "value": 0,
+        "phase": 2,
+        "series": "Mean error in pixels,Instant cut,Direct motion,Staged motion\nRing with labels,64,29,23\nRing without labels,102,29,26\nGrouped bars,30,18,15\nSort with labels,56,35,26\nSort without labels,63,26,24\nPoints to bars,205,83,74\nZoom and filter,177,19,15\nChange over time,195,50,69",
+        "original": "Mean error in pixels,Instant cut,Direct motion,Staged motion\nRing with labels,64,29,23\nRing without labels,102,29,26\nGrouped bars,30,18,15\nSort with labels,56,35,26\nSort without labels,63,26,24\nPoints to bars,205,83,74\nZoom and filter,177,19,15\nChange over time,195,50,69",
+        "whiskers": [
+          [
+            4.76,
+            2.38,
+            1.19
+          ],
+          [
+            4.76,
+            2.38,
+            2.38
+          ],
+          [
+            1.19,
+            1.19,
+            1.19
+          ],
+          [
+            3.57,
+            3.57,
+            2.38
+          ],
+          [
+            3.57,
+            2.38,
+            2.38
+          ],
+          [
+            9.52,
+            4.76,
+            4.76
+          ],
+          [
+            8.33,
+            2.38,
+            1.19
+          ],
+          [
+            7.14,
+            4.76,
+            4.76
+          ]
+        ]
+      },
+      {
+        "layout": "optics",
+        "headline": "What stays in sight?",
+        "caption": "The study tested tracking over seconds. Would it help us remember a lecture?",
+        "citation": "Heer & Robertson (2007), Experiment 1",
+        "value": 0,
+        "shot": 6,
+        "emphasisWords": 2
+      }
+    ]
+  },
+  "source": "Jeffrey Heer and George Robertson (2007). Animated Transitions in Statistical Data Graphics. IEEE TVCG 13(6), 1240–1247. https://idl.uw.edu/papers/animated-transitions",
+  "modes": [
+    "research"
+  ],
+  "start": "research",
+  "durations": [
+    1350,
+    2280,
+    940,
+    1750,
+    740,
+    1700,
+    2010,
+    800,
+    1560,
+    1820,
+    880
+  ],
+  "notes": [
+    "When a chart changes, I sometimes lose the mark I was looking at. Can motion help us keep track of it? Let’s try it together.",
+    "Find the third bar. Give everyone time to locate it. Our animation uses invented values and one target. If motion is reduced, the next cue will show only the destination.",
+    "Pause for a prediction. Ask someone to point. Each bar becomes a sector with the same share of the total. You can go back to watch it in reverse.",
+    "Look for the gold sector. Its color has returned to show where the third bar landed. What if you were a little off?",
+    "Here is a hypothetical click 160 pixels away from the target. The researchers hid the chart before the clicks. We have left the sector visible to explain the distance.",
+    "Participants tracked two highlighted marks. The chart changed instantly or over 1.25 seconds, either directly or in stages. Three seconds after the change began, a mask hid the display. They clicked the two locations from memory. The authors averaged the two distances and allowed either click order. The trials are repeated measures from the same 24 adults.",
+    "Think of this as a tracing laid over the screen. The axes are about to double their range and the values are also changing. Here, we move directly from the old location to the new one. The line shows the path the eye would have to follow.",
+    "The outline shows the direct route. On this route the point first moves toward the origin as the scale doubles, then travels to the same finish. Both animations in the actual experiment lasted 1.25 seconds. This route is invented to show the design choice, not to explain away the results.",
+    "Read this as distance. Shorter bars mean more accurate tracking. The icons on the left show how each chart changed. The bottom three start with scatterplots. The bar ends and whiskers are digitized estimates. The paper does not specify a statistical definition for the whiskers.",
+    "The red bars are direct animation. The original study reports significantly less tracking error with animation than with a cut across all eight conditions. These are approximate means, not percentages. Does breaking the movement into steps help even more?",
+    "Focus on the two scatterplot tasks. The scale has changed to 0–80 pixels. A staged transition separates the axis change from the filtering or the change in time. The authors report Fisher’s LSD comparisons of p = 0.026 for zoom and filter and p = 0.002 for time. These two tests were selected because they fell below 0.05. The authors did not test why the direction flipped.",
+    "I would use motion when the audience needs to keep track of a particular mark. These participants were familiar with charts and worked on desktop displays. Whether a class would remember the material later is still open."
+  ]
+}
