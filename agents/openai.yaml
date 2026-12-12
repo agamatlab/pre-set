@@ -1,0 +1,4 @@
+interface:
+  display_name: "Stillpoint"
+  short_description: "Direct animated, speaker-led browser presentations"
+  default_prompt: "Use $stillpoint to turn my notes and data into a visual talk with reversible checkpoints."
