@@ -3,21 +3,20 @@
   "version": "0.1.0",
   "private": true,
   "description": "Speaker-led, reversible HTML talks and continuous video exports",
-  "engines": {
-    "node": ">=20"
-  },
+  "engines": { "node": ">=20" },
   "scripts": {
     "new": "node scripts/new.mjs",
-    "build": "node scripts/studio.mjs && node scripts/illustration.mjs && node scripts/build.mjs examples/calibration.json Calibration.html --audience",
+    "build": "node scripts/studio.mjs && node scripts/illustration.mjs && node scripts/build.mjs examples/calibration.json Calibration.html --audience && node checkout/build.mjs",
     "deck": "node scripts/build.mjs",
-    "test": "npm run build && npm run test:core && npm run test:studio",
+    "test": "npm run build && npm run test:core && npm run test:studio && npm run test:checkout",
     "test:core": "node --test tests/core.test.cjs",
     "test:studio": "node scripts/check.cjs Side-A.html && node scripts/check.cjs Research.html && node scripts/check.cjs Calibration.html && node scripts/check.cjs research/Invoice.html && node scripts/check.cjs research/Illustration.html && node scripts/check-type.cjs && node scripts/check-studio.cjs && node scripts/check-paper.cjs && node scripts/check-motion.cjs",
-    "browser": "node scripts/browser.cjs",
+    "test:checkout": "node scripts/check.cjs checkout/index.html && node checkout/motion.cjs",
+    "test:video": "node checkout/build.mjs && node scripts/check-video.cjs",
     "review": "node scripts/review.cjs",
-    "video": "node scripts/video.cjs"
+    "video": "node scripts/video.cjs",
+    "video:checkout": "node checkout/build.mjs && node checkout/export-video.cjs",
+    "browser": "node scripts/browser.cjs"
   },
-  "devDependencies": {
-    "playwright": "1.58.2"
-  }
+  "devDependencies": { "playwright": "1.58.2" }
 }
