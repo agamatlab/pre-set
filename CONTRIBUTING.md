@@ -63,3 +63,9 @@ For a distribution build, search for a known private sentence, inspect the sourc
 Start a short-lived branch from the latest main. Choose one outcome a speaker, viewer or author can verify. Write down what would count as done, then make focused commits for the implementation, example and checks. Open a pull request with the evidence and any limitations. Keep unrelated work in a separate branch.
 
 For feedback on a transition, identify the cue numbers, retain an example from before the change and compare at the same playback position. Use the [review procedure](research/reviews/README.md) to explain the result. After merging, carry unresolved questions into the next iteration.
+
+## Refresh the animated examples
+
+After the browser setup and `npm run build`, run `node scripts/previews.cjs` from the repository root with FFmpeg on PATH. It samples the built players at 20 fps, then writes four 720 × 405 GIFs to `docs/previews`. The brief pauses at the beginning and end apply only to these loops.
+
+Edit the list at the top of the script to choose the file, first and last cue numbers, optional mode and opening movement. Use an audience build for a deck with private material. Review each loop at normal speed and check that its README caption and alternative text still fit.
