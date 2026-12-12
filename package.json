@@ -8,8 +8,9 @@
   },
   "scripts": {
     "new": "node scripts/new.mjs",
+    "build": "node scripts/build.mjs examples/side-a.json Side-A.html",
     "deck": "node scripts/build.mjs",
-    "test": "npm run test:core",
+    "test": "npm run build && npm run test:core && node scripts/check.cjs Side-A.html && node scripts/check-motion.cjs",
     "test:core": "node --test tests/core.test.cjs",
     "browser": "node scripts/browser.cjs"
   },
