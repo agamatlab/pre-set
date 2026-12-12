@@ -1,0 +1,77 @@
+[
+  [
+    "Fraud at checkout",
+    18,
+    "Imagine the card in your hand. A payment takes a moment, and our model has to decide within that moment whether to ask for verification. Can we catch almost every fraud without making ordinary purchases difficult? We tested that trade-off on historical card payments."
+  ],
+  [
+    "Approve or verify?",
+    25,
+    "We make one decision before looking at the next payment. Approve means the transaction goes through. Verify means we would interrupt checkout for an extra check. We score the decision later, when we can compare it with the historical fraud label. That distinction matters. A flag tells us who would have been asked to verify. We do not know how many losses it would have prevented."
+  ],
+  [
+    "Two targets",
+    30,
+    "We set two targets with different denominators. Take all the frauds first. We want at least 99 percent of them to be flagged. In these data we can afford one miss. Now take just the legitimate payments. We want strictly fewer than one percent to face verification. That allows at most 1,119 interruptions. These are our project targets, and we have to satisfy both. This is a different problem from reviewing the highest scores at the end of the day."
+  ],
+  [
+    "A day in order",
+    16,
+    "We use ULB development data and exclude the grouped holdout. Starting at dataset hour 24, we replay 112,122 payments in order. Each bar covers four hours of replay time. We refresh cutoffs every four hours from past information."
+  ],
+  [
+    "The report comes later",
+    15,
+    "Say we approve a purchase at ten. At noon the customer reports it as fraud. That two-hour gap is an assumption in our replay. We can’t use the report to decide what to do at ten."
+  ],
+  [
+    "Six scores",
+    31,
+    "What could we see at ten? Six models score the payment. Watch the two blue paths. If the first tree is the only one to raise a flag, the second tree checks it against recurring payment patterns. If that check fails, the customer can keep going. We measured how often this rule would ask someone to verify a payment."
+  ],
+  [
+    "The reference",
+    23,
+    "The reference flagged 142 of the 156 frauds. That is just over 91 percent. It also interrupted 988 legitimate payments. On the chart, bar length always measures legitimate interruptions. The separate number on the right counts frauds flagged. We want a shorter bar while keeping that number as high as possible."
+  ],
+  [
+    "Rechecking the flags",
+    31,
+    "We asked two questions before interrupting a legitimate payment. Do the original and pattern models agree that it looks risky? And how unusual is that combination of scores compared with earlier legitimate payments? The first check reduced interruptions from 988 to 866. The joint ranking check brought that down to 714. Together they removed 274 legitimate interruptions and kept the same 142 fraud flags in development."
+  ],
+  [
+    "Activity",
+    26,
+    "Now look at the payments that the original rule would approve. An extra model checks recent activity among similar payments. For every thousand previous original approvals, it earns one additional verification. We spent 109 checks. One caught a fraud, and 108 interrupted legitimate payments. This additional catch was sensitive to how we fit the activity model."
+  ],
+  [
+    "Agreement",
+    28,
+    "On the remaining eligible approvals we tried another check. Both logistic regression and CatBoost had to give unusually high scores. We allowed one more verification per 400 eligible decisions. The result was one more fraud and 121 more legitimate interruptions. Against our original six scores, that brings us to two additional frauds with 45 fewer legitimate interruptions. We chose this combination after inspecting the same data."
+  ],
+  [
+    "The first four hours",
+    27,
+    "The overall interruption rate was 0.842 percent. The average hides a problem. Look at the first four hours. We flagged 89 of 7,284 legitimate payments there, about 1.22 percent. The other five windows stayed below it. Our formal goal is measured over the whole replay. A stricter guarantee for every four-hour interval would have failed."
+  ],
+  [
+    "Twelve misses",
+    25,
+    "Each little card here stands for one actual fraud. The blue ones were flagged. Twelve passed through. Since we can miss only one, eleven more would have to change color. Holding every existing flag fixed, we have room for only 176 more legitimate interruptions. Could we get there simply by changing the cutoffs?"
+  ],
+  [
+    "The best possible thresholds",
+    43,
+    "Could we reach our goal just by changing the cutoffs? We tried something we can’t do in real life. We let the rule see the answers first. We gave it seven scores and let it change every four hours. If we flag one payment, we also have to flag any payment in that window that looks at least as risky on all seven scores. Watch the blue line. Even with that advantage, the last point we could afford was 149."
+  ],
+  [
+    "The cost of 155",
+    24,
+    "Follow the line to 155. Now we’d have to interrupt at least 3,047 legitimate payments. That’s almost three times our limit. This calculation applies only to the seven scores and that particular ranking rule. A different signal might move the curve."
+  ],
+  [
+    "What to test next",
+    30,
+    "We flagged 92.31 percent of the frauds and interrupted 0.842 percent of legitimate payments. That leaves eleven more frauds to find. A useful lead is that all fourteen misses from the original reference occurred among common patterns. We would test a new signal there, freeze the policy, and measure it on unseen traffic with observed timing. The historical flags alone cannot establish prevention."
+  ]
+]
