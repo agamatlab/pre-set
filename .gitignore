@@ -1,0 +1,17 @@
+.DS_Store
+node_modules/
+proof/
+/checkout/.previous/
+/checkout/frames/
+/checkout/Open live presentation.command
+.render-*/
+__pycache__/
+paper-proof/
+# Rebuildable offline players, speaker scripts and movie
+/*.html
+/research/*.html
+/checkout/*.html
+/checkout/*.mp4
+/checkout/audience.json
+/checkout/story.json
+/checkout/Rehearsal.md

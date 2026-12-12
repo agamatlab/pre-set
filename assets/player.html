@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Stillpoint</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #151210;
+        color: #142729;
+        font-family: 'DM Sans', Arial, sans-serif;
+        overflow: hidden;
+        user-select: none;
+      }
+      #screen,
+      .stage {
+        width: 1600px;
+        height: 900px;
+        overflow: hidden;
+        position: absolute;
+        inset: 0;
+      }
+      #screen {
+        left: 50%;
+        top: 50%;
+        transform-origin: center;
+      }
+      #controls {
+        position: fixed;
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        border: 1px solid #ffffff30;
+        background: #1a1512f5;
+        display: flex;
+        align-items: center;
+        box-shadow: 0 5px 25px #0003;
+        border-radius: 14px;
+        padding: 5px;
+        opacity: 0;
+        transition: opacity 0.24s;
+        white-space: nowrap;
+        max-width: 98vw;
+        overflow: auto;
+      }
+      #controls.show,
+      #controls:hover,
+      #controls:focus-within {
+        opacity: 1;
+      }
+      button {
+        border: 0;
+        background: none;
+        color: #fff6eb;
+        font:
+          500 clamp(11px, 1.3vw, 15px) 'DM Sans',
+          sans-serif;
+        padding: 10px 12px;
+        cursor: pointer;
+        border-radius: 9px;
+        text-transform: capitalize;
+      }
+      button:hover {
+        background: #ffffff24;
+      }
+      button[aria-pressed='true'] {
+        background: #fff2d9;
+        color: #181311;
+      }
+      #controls i {
+        border-left: 1px solid #ffffff44;
+        height: 20px;
+        margin: 0 4px;
+      }
+      #notes {
+        position: fixed;
+        inset: auto 5% 85px;
+        background: #181311fa;
+        border: 1px solid #fff3;
+        color: #fff;
+        box-shadow: 0 8px 56px #0004;
+        padding: 3vw;
+        line-height: 1.45;
+        max-height: 72vh;
+        overflow: auto;
+        font-size: clamp(15px, 2.3vw, 38px);
+        border-radius: 15px;
+      }
+      #notes small {
+        font:
+          400 clamp(12px, 1.3vw, 24px) 'DM Sans',
+          sans-serif;
+        color: #f5dec3;
+        display: block;
+      }
+      #notes p {
+        margin: 0.65em 0;
+      }
+      #legend {
+        color: #ffbf85 !important;
+        font-weight: 650 !important;
+      }
+      #notes p {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="screen"></div>
+    <aside id="notes" hidden>
+      <small id="legend"></small>
+      <p></p>
+      <small id="source"></small>
+    </aside>
+    <nav id="controls" aria-label="Presentation"></nav>
+    <script>
+      /* bundle */
+    </script>
+  </body>
+</html>

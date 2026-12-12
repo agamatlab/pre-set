@@ -1,0 +1,102 @@
+.stage {
+  font-family: 'DM Sans', sans-serif;
+  font-synthesis: none;
+  font-kerning: normal;
+}
+.sp-type {
+  position: absolute;
+  z-index: 5;
+  transform: translateY(-50%);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+.sp-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 665;
+  line-height: 0.94;
+  letter-spacing: -0.015em;
+  font-variation-settings:
+    'opsz' 106,
+    'SOFT' 16,
+    'WONK' 0;
+}
+.sp-title em {
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.013em;
+  color: var(--highlight);
+}
+.sp-type .sp-label {
+  font:
+    500 39px/1.25 'DM Sans',
+    sans-serif;
+  letter-spacing: -0.018em;
+  margin: 0 0 32px 6px;
+  white-space: pre-line;
+}
+.sp-type.short .sp-label {
+  font-size: 27px;
+  font-weight: 680;
+  line-height: 1.18;
+  letter-spacing: 0.155em;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+  display: flex;
+  align-items: center;
+  gap: 23px;
+}
+.sp-type.short .sp-label:before {
+  content: '';
+  width: 60px;
+  height: 4px;
+  flex: none;
+  background: var(--mark);
+}
+.sp-type .sp-label[hidden] {
+  display: none;
+}
+.sp-type[data-look='editorial'] .sp-title {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 825;
+  letter-spacing: -0.05em;
+  line-height: 0.94;
+}
+.sp-type[data-look='editorial'] .sp-title em {
+  font-family: 'Fraunces', serif;
+  font-weight: 480;
+  letter-spacing: -0.02em;
+}
+.sp-type[data-look='editorial'] .sp-label {
+  color: var(--highlight);
+}
+.sp-type[data-look='spatial'] .sp-title {
+  font-weight: 425;
+  letter-spacing: -0.025em;
+}
+.sp-type[data-look='spatial'] .sp-title em {
+  font-weight: 660;
+}
+.sp-type[data-look='explanatory'] .sp-title {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 740;
+  letter-spacing: -0.042em;
+  line-height: 0.97;
+}
+.sp-type[data-look='explanatory'] .sp-title em {
+  font-weight: 360;
+  font-style: normal;
+}
+.sp-type[data-look='hybrid'] .sp-title {
+  font-weight: 775;
+}
+.sp-type[data-look='hybrid'] .sp-label {
+  font-weight: 720;
+}
+
+.sp-type.light .sp-label {
+  color: var(--highlight);
+}
+.sp-type .sp-label[hidden] {
+  display: none !important;
+}
