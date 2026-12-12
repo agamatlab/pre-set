@@ -1,0 +1,19 @@
+{
+  "name": "stillpoint",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Speaker-led, reversible HTML talks and continuous video exports",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "new": "node scripts/new.mjs",
+    "deck": "node scripts/build.mjs",
+    "test": "npm run test:core",
+    "test:core": "node --test tests/core.test.cjs",
+    "browser": "node scripts/browser.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2"
+  }
+}
