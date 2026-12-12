@@ -13,7 +13,9 @@
     "test": "npm run build && npm run test:core && npm run test:studio",
     "test:core": "node --test tests/core.test.cjs",
     "test:studio": "node scripts/check.cjs Side-A.html && node scripts/check.cjs Research.html && node scripts/check.cjs Calibration.html && node scripts/check.cjs research/Invoice.html && node scripts/check.cjs research/Illustration.html && node scripts/check-type.cjs && node scripts/check-studio.cjs && node scripts/check-paper.cjs && node scripts/check-motion.cjs",
-    "browser": "node scripts/browser.cjs"
+    "browser": "node scripts/browser.cjs",
+    "review": "node scripts/review.cjs",
+    "video": "node scripts/video.cjs"
   },
   "devDependencies": {
     "playwright": "1.58.2"
