@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="title desc">
+<title id="title">The empty wall</title>
+<desc id="desc">A fictional gallery theft. A figure in a long coat looks over one shoulder while carrying a framed landscape past a matching pale rectangle on the wall.</desc>
+<defs>
+  <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#23232a"/><stop offset=".65" stop-color="#575047"/><stop offset="1" stop-color="#2b2a2c"/></linearGradient>
+  <radialGradient id="light"><stop stop-color="#ffe6a7" stop-opacity=".96"/><stop offset=".45" stop-color="#ffd282" stop-opacity=".6"/><stop offset="1" stop-color="#ffc370" stop-opacity="0"/></radialGradient>
+  <linearGradient id="beam" x2="0" y2="1"><stop stop-color="#fff4ca" stop-opacity=".36"/><stop offset=".46" stop-color="#ffcd73" stop-opacity=".1"/><stop offset="1" stop-color="#ffc470" stop-opacity="0"/></linearGradient>
+  <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#241f22"/><stop offset="1" stop-color="#15171d"/></linearGradient>
+  <radialGradient id="edge"><stop offset=".58" stop-color="#111018" stop-opacity="0"/><stop offset="1" stop-color="#0d0c18" stop-opacity=".76"/></radialGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff2b8"/><stop offset=".25" stop-color="#bc7841"/><stop offset=".7" stop-color="#794121"/><stop offset="1" stop-color="#e8a552"/></linearGradient>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#c45734"/><stop offset=".6" stop-color="#ffbf61"/><stop offset="1" stop-color="#ffe4a1"/></linearGradient>
+  <linearGradient id="wool"><stop stop-color="#473a33"/><stop offset=".42" stop-color="#212027"/><stop offset="1" stop-color="#12131b"/></linearGradient>
+  <filter id="blur" x="-.5" y="-.5" width="2" height="2"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".58" numOctaves="3" stitchTiles="stitch"/></filter>
+  <clipPath id="inside"><rect width="280" height="202"/></clipPath>
+</defs>
+<!-- Each articulated group rotates around 0,0 after its translation. -->
+<g id="camera">
+ <g id="gallery">
+  <rect width="1600" height="900" fill="url(#wall)"/>
+  <g stroke="#1e1d23" fill="none"><path d="M186 0V719M803 0V719M1420 0V719" stroke-width="5"/><path d="M191 0V719M808 0V719M1425 0V719" stroke="#f1c288" opacity=".25"/></g>
+  <path d="M0 728H1600V900H0Z" fill="url(#floor)"/>
+  <path d="M0 682H1600V731H0Z" fill="#14161b"/>
+  <path d="M0 682H1600M0 720H1600" stroke="#e5b06b" stroke-width="3" opacity=".4"/>
+  <path d="M0 763H1600M0 833H1600M305 731L9 900M502 731L342 900M702 731L659 900M902 731L988 900M1102 731L1313 900M1302 731L1600 881" stroke="#0a0c13" stroke-width="3"/>
+  <g id="spotlight">
+   <ellipse cx="544" cy="366" rx="658" ry="593" fill="url(#light)"/>
+   <path d="M563 91L610 95L1113 714H-59Z" fill="url(#beam)" filter="url(#blur)"/>
+   <ellipse cx="532" cy="808" rx="490" ry="166" fill="url(#light)" opacity=".36"/>
+  </g>
+  <g id="empty-place" transform="translate(315 249)">
+   <rect x="-5" y="-4" width="350" height="272" fill="#5c3922" opacity=".22"/>
+   <rect width="340" height="262" fill="#ffe6ae" opacity=".65"/>
+   <path d="M0 262V0H340" fill="none" stroke="#fff0c5" stroke-width="2" opacity=".7"/>
+   <path d="M170 17v12l13 7" fill="none" stroke="#86592b" stroke-width="4" opacity=".45"/>
+   <circle cx="170" cy="15" r="5" fill="#36221b"/><circle cx="168" cy="13" r="2" fill="#fff5c2"/>
+   <rect x="245" y="290" width="95" height="38" fill="#58361b" opacity=".35"/>
+   <rect x="245" y="286" width="95" height="38" fill="#f8dfad"/>
+   <path d="M255 297h43m-43 9h73m-73 7h49" stroke="#5a4935" stroke-width="2" opacity=".74"/>
+  </g>
+  <path d="M0 27H1600" stroke="#18181f" stroke-width="22"/>
+  <g transform="translate(600 32) rotate(15)"><rect x="-7" y="-10" width="14" height="38" fill="#14131a"/><rect x="-32" y="15" width="64" height="63" rx="8" fill="#202027"/><ellipse cy="78" rx="32" ry="8" fill="#fff4ca"/></g>
+ </g>
+ <path id="cast-shadow" d="M711 798L1190 766L1600 814V900H1480L821 822Z" fill="#090b13" opacity=".82" filter="url(#blur)"/>
+ <g id="figure" transform="translate(984 566)" data-joint="pelvis">
+  <g id="back-leg" transform="translate(-36 0)" fill="#111119">
+   <path d="M-43-54L-94 78L-215 151L-186 200L-41 136Q-21 127-10 106L54 2Z"/>
+   <g id="back-shoe" transform="translate(-202 176) rotate(20)"><path d="M-17-29L20-19L18 3L52 13Q66 19 66 29L-29 29L-29-1Z"/><path d="M-29 29H65" stroke="#655143" stroke-width="3"/></g>
+  </g>
+  <g id="front-leg" transform="translate(39 0)">
+   <path d="M-57 1L66 113L127 223L194 203L137 74L42-62Z" fill="#1c1c24"/>
+   <path d="M39 48L98 108L161 210L127 223L66 113L-57 1Z" fill="#10121a"/>
+   <g id="front-shoe" transform="translate(165 207)"><path d="M-34-10L22-16L37-1L90 16Q101 20 98 32H-28Z" fill="#11111a"/><path d="M-26 31H100" stroke="#665040" stroke-width="3"/></g>
+  </g>
+  <g id="torso" transform="translate(0 0)">
+   <path d="M-25-307Q-99-306-120-224L-133-91L-186 20L-64 47L-29 13L70 22L100-158L45-279Z" fill="url(#wool)"/>
+   <path d="M-83-140L-96-29L-139 30M-63-58L-43 18" stroke="#634536" stroke-width="3" fill="none"/>
+   <g id="head" transform="translate(-9 -275)" data-joint="neck">
+    <path d="M-36-100L18-112L21-48L48-11L-16 11L-32-32L-64-33L-73-54L-84-58L-71-80L-78-114Z" fill="#9b583e"/>
+    <path d="M-66-108L-33-85L-45-51L-62-37L-73-54L-84-58L-71-80L-78-114Z" fill="#efab66"/>
+    <path d="M-70-83L-48-82L-59-77L-70-79M-70-48L-56-48L-68-44" fill="#291c1d"/>
+    <path d="M-76-94Q-101-107-81-133L-91-145Q-67-138-39-151Q9-163 29-131Q56-111 32-66L20-43L-13-62L-24-89L-41-81L-53-104Z" fill="#15161c"/>
+    <path d="M-34-81Q-30-101-15-89Q-9-68-28-66Z" fill="#b86c49"/>
+    <path d="M-83-125Q-56-139-32-137M-82-115L-64-123" stroke="#996443" stroke-width="3" fill="none"/>
+   </g>
+   <path d="M-83-295L-46-278L28-317L54-283L-10-226Z" fill="#393036"/>
+   <path d="M-83-295L-46-278L28-317" stroke="#d59757" stroke-width="4" fill="none"/>
+   <g id="far-arm" transform="translate(36 -253)">
+    <path d="M-11-24Q41-29 95 33L146 122L105 161L17 92Z" fill="#15151e"/>
+   </g>
+   <g id="near-arm" transform="translate(-77 -249)" data-joint="shoulder">
+    <path d="M22 29L-67 160L-123 130L-52-6Q-22-50 10-24Q32-11 22 29Z" fill="url(#wool)"/>
+    <path d="M-123 130L-52-6Q-30-43 4-28" stroke="#d59859" stroke-width="4" fill="none"/>
+    <g id="forearm" transform="translate(-94 143)" data-joint="elbow">
+     <path d="M-29-17Q-46 21-14 35L124 61L138 4L31-27Z" fill="#29262a"/>
+     <path d="M-32-6Q-27 9-4 15L124 43L124 61L-14 35Q-37 27-32-6" fill="#13161d"/>
+     <path d="M106-1L95 53" stroke="#594136" stroke-width="4"/>
+     <g id="wrist" transform="translate(130 33) rotate(-9)" data-joint="wrist">
+      <path d="M-19-10L8-30L40-19L36 21L-16 24Z" fill="#8a4934"/>
+      <g id="painting" transform="translate(-3 -95)">
+       <rect x="6" y="6" width="340" height="262" fill="#34221e"/>
+       <rect width="340" height="262" fill="url(#gold)"/>
+       <rect x="9" y="9" width="322" height="244" stroke="#57311d" stroke-width="5" fill="none"/>
+       <rect x="21" y="21" width="298" height="220" fill="#ffda88"/>
+       <path id="bevel" d="M0 0H340L326 14H14L0 0Z" fill="#ffedbb"/>
+       <g transform="translate(30 30)" clip-path="url(#inside)">
+        <rect width="280" height="202" fill="url(#sky)"/>
+        <circle cx="185" cy="84" r="49" fill="#fff1b5"/>
+        <path d="M0 50L60 94L91 67L205 126L280 48V202H0Z" fill="#a64932"/>
+        <path d="M0 132Q101 99 171 140L280 64V202H0Z" fill="#533036"/>
+        <path d="M0 117L127 160L161 174L96 202H0ZM280 97L196 152L173 164L244 202H280Z" fill="#25232b"/>
+        <path d="M152 146H203L180 158L199 169L158 184L210 202H112L168 170L156 159L172 153Z" fill="#ffc871"/>
+       </g>
+      </g>
+      <g id="fingers">
+       <path d="M-17-13L1-26L24-33Q36-30 27-24L15-18L44-14Q54-10 43-5L35-4Q47 4 34 9Q39 14 26 20L1 25L-18 18Z" fill="#e4985d"/>
+       <path d="M13-7L40-5M12 3L35 6M10 13L28 16" stroke="#85482f" stroke-width="3"/>
+      </g>
+     </g>
+    </g>
+   </g>
+  </g>
+ </g>
+ <path id="foreground" d="M0 0H118L183 900H0ZM1600 0H1480L1431 900H1600Z" fill="#11131b"/>
+ <rect width="1600" height="900" fill="url(#edge)"/>
+</g>
+<rect id="paper-grain" width="1600" height="900" opacity=".095" filter="url(#grain)" pointer-events="none"/>
+</svg>
