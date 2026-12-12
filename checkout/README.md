@@ -12,7 +12,7 @@ The [public demo](https://pres.amatlab.uk/) uses index.html with short cue title
 
 Open `Checkout.mp4` after export for a silent, continuous animation at 1920 × 1080 and 60 fps. Each chapter starts with the transition into its slide. Every animation runs at its programmed speed, immediately followed by the next one. Their combined length determines the duration.
 
-To create or refresh the movie, follow the setup guide in CONTRIBUTING.md and run `npm run video:checkout` from the repository root. The exporter uses Playwright, Chromium and FFmpeg with libx264. It replaces the MP4 after a successful encode.
+To create or refresh the movie, follow the [setup guide](../CONTRIBUTING.md) and run `npm run video:checkout` from the repository root. The exporter uses Playwright, Chromium and FFmpeg with libx264. It replaces the MP4 after a successful encode.
 
 ## What to watch
 
