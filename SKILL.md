@@ -42,6 +42,8 @@ Read [the motion study](research/motion.md) for animated scenes. Name the object
 
 For a revision, preserve approved beats and change only the affected content or treatment. If the user asks for research or a comparison first, distinguish observations from your design judgments and link the original references.
 
+When a speaker has an approved look and asks for a review, keep that version active. If a broader change seems worthwhile, show a small [optional layout study](research/reviews/layout-options.md). Explain what each version makes easier to see. Ask which changes to adopt before replacing the approved treatment, unless the speaker has already directed the change.
+
 ## Revise and retain what worked
 
 For every feedback session, use the [review procedure](research/reviews/README.md). Identify the communication problem and approved details before editing. Evaluate each proposed solution against the same question, audience and frames. Record what to keep, adapt, drop or retest and why in the project. Distinguish preference, measured behavior and hypothesis. Carry general lessons into shared references when in scope. Keep the installed skill read-only when authoring elsewhere.
