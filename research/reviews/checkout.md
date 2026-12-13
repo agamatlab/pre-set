@@ -1,8 +1,14 @@
 # Checkout rehearsal decisions
 
-**12 December 2026** · Fifteen speaking stops. The question is how much fraud a policy flagged before it exceeded an interruption budget. This is a presentation design study using a [frozen aggregate snapshot](../../checkout/results.json). Any future claim about the analysis needs fresh verification.
+**12 December 2026**
 
-[Overview](../../checkout/Overview.png) · [Fine-grained frames](../../checkout/Sequence.png) · [Scene](../../checkout/modes/research.js) · [Narration](../../checkout/talk.json) · [Data limitations](../../checkout/README.md)
+Fifteen speaking stops. The question is how much fraud a policy flagged before it exceeded an interruption budget. This is a presentation design study using a [frozen aggregate snapshot](../../checkout/results.json). Any future claim about the analysis needs fresh verification.
+
+- [Overview](../../checkout/Overview.png)
+- [Fine-grained frames](../../checkout/Sequence.png)
+- [Scene](../../checkout/modes/research.js)
+- [Narration](../../checkout/talk.json)
+- [Data limitations](../../checkout/README.md)
 
 Reproduce the review with `npm run build`, then `npm run review -- checkout/index.html proof/checkout-review`. Row numbers below refer to the resulting strips. Inspect the loops in the actual player too. The observations combine the speaker’s feedback, frame inspection and scripted Chromium checks. We have no audience comprehension scores or projector observations.
 
@@ -20,21 +26,21 @@ Reproduce the review with `npm run build`, then `npm run review -- checkout/inde
 
 ## Walk the animation
 
-### Strip 1 · Opening and moves to cue 5
+### Opening and moves to cue 5 (strip 1)
 
 - **Opening and 1→2, keep.** The front card survives. The two behind it leave upward through the frame. A finite loading arc shows the pending check and resolves into a check mark. An elaborate transformation of the terminal lines into plastic looked clever but explained nothing. A continuing spinner at rest would suggest the decision is still pending.
 - **2→3, keep with a test.** A light pass retires the reader and reveals the ticks of the targets. The two dials have separate denominators. Ask which target constrains missed fraud and which constrains customer friction. If people switch them, isolate the two questions in separate cues.
 - **3→4, adapt.** Let the rings retreat toward center. Begin the volume plot there. Every percentage tick cannot truthfully turn into an individual payment. The midpoint is intentionally compact. Check at speed that the viewer still finds the center as six four-hour groups emerge.
 - **4→5, keep.** Narrow stripe gaps close first, then six groups meet. Start rounding the outside corners while the edges are still approaching one another. Use one opaque blue face before chip, engraving and receipt. Rounding only after the join created a mechanical pause. Check subpixel seams and reverse around positions 3.32–3.54. This is a visual return to an example payment, never a claim that the whole population is one transaction.
 
-### Strip 2 · Moves to cues 6–10
+### Moves to cues 6–10 (strip 2)
 
 - **5→6, keep.** Retract the receipt. Keep the card visible while paths lead to the scores and then the decisions. Draw a path where it conveys routing. Remove unexplained dashed connectors. Reserve the dashed rust rule later for an identified limit.
 - **6→7, retest on a projector.** The six score nodes converge on the axis. At the midpoint the nodes and axis are very pale. Look for a lost focal point before adding another effect. A slightly earlier, stronger axis is the first variant to try.
 - **7→8, keep.** Hold the common baseline and the original row still. The new policy removes 274 legitimate interruptions while the fraud count stays 142. A moving baseline would obscure the comparison.
 - **8→9 and 9→10, keep with a caveat.** Each additional row exposes a trade. Bar length means legitimate interruptions. The separate number means frauds flagged. “Two more” compares with the original baseline. If a viewer interprets it as a step from the preceding row, emphasize the baseline or change the wording.
 
-### Strip 3 · Moves to cues 11–15
+### Moves to cues 11–15 (strip 3)
 
 - **10→11, adapt.** Rotating a dashed limit line swept it through the labels. Retract rows, contract the 1,119 limit into a point, then extend the 1% reference. Explain the whole-replay limit and the newly displayed period rates. The first period exceeds that reference. The formal target applies to the aggregate.
 - **11→12, keep the break.** Bring the bars back to their baseline. Introduce a new population of 156 frauds. Each card counts one case. Mark the 12 misses with crosses as well as color. The ordering is illustrative. Avoid implying that periods turn into frauds.

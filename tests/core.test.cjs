@@ -7,6 +7,27 @@ const {execFileSync} = require('node:child_process');
 const {schedule} = require('../scripts/lib/timing.cjs');
 const {launch, sampler} = require('../scripts/lib/player.cjs');
 
+test('authored copy uses words and layout instead of dot separators', () => {
+  // Scan project sources without requiring a Git checkout or a previous build.
+  const divider = /[\u00b7\u2022\u22c5]|&(?:middot|centerdot|bullet|#0*183|#x0*b7);|\\(?:u0*|x)b7\b/iu;
+  const files = fs.readdirSync('.').filter(name => name.endsWith('.md'));
+  for (const dir of ['agents', 'assets', 'checkout', 'examples', 'modes', 'research', 'scripts']) {
+    for (const name of fs.readdirSync(dir, {recursive:true})) {
+      if (name.startsWith('.') || !/\.(md|[cm]?js|css|json|svg|yaml|html)$/.test(name)) continue;
+      if (dir !== 'assets' && name.endsWith('.html')) continue;
+      if (dir === 'checkout' && ['story.json', 'audience.json', 'Rehearsal.md'].includes(name)) continue;
+      files.push(join(dir, name));
+    }
+  }
+  const errors = [];
+  for (const file of files) {
+    fs.readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
+      if (divider.test(line)) errors.push(file + ':' + (i + 1));
+    });
+  }
+  assert.deepEqual(errors, []);
+});
+
 function fixture(t) {
   const parent = resolve('proof');
   fs.mkdirSync(parent, {recursive:true});

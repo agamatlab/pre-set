@@ -1,6 +1,7 @@
-# Typography study · Side A
+# Typography for Side A
 
-[Compare the original and revised frames](Comparison.png) · [See the full sequence](../Proof.png)
+- [Compare the original and revised frames](Comparison.png)
+- [See the full sequence](../Proof.png)
 
 ## Diagnosis
 

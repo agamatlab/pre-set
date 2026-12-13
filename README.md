@@ -7,7 +7,7 @@ Watch the curve shorten to its last point. That point becomes the card from the 
 ![The cost curve retracts into its endpoint, which widens into a blue payment card](docs/previews/finale.gif)
 
 <details>
-<summary>Checkout · How six bars become one card</summary>
+<summary>How six bars become a payment card</summary>
 
 Two targets give way to a day of transactions. The gaps close as the corners round, then a receipt reveals the reporting delay.
 
@@ -17,7 +17,7 @@ Two targets give way to a day of transactions. The gaps close as the corners rou
 </details>
 
 <details>
-<summary>Research · Can you follow the gold bar?</summary>
+<summary>Can you follow the gold bar?</summary>
 
 Keep track of the second bar as the highlight disappears. Which slice does it become?
 
@@ -27,7 +27,7 @@ Keep track of the second bar as the highlight disappears. Which slice does it be
 </details>
 
 <details>
-<summary>Music · From waveform to elapsed time</summary>
+<summary>How a waveform shows elapsed time</summary>
 
 The waveform inside the record becomes a measure of how much of Side A has played.
 
@@ -42,7 +42,9 @@ After a fresh checkout, run `npm run build` with Node.js 20 or newer to generate
 
 Open `Stillpoint.html` for Studio, `Research.html` for the academic example or `Side-A.html` for the music study.
 
-[See all twelve cues](Research.png) · [Compare 25 frames](Proof.png) · [Read the design research](research/README.md)
+- [See all twelve cues](Research.png)
+- [Compare 25 frames](Proof.png)
+- [Read the design research](research/README.md)
 
 Use a desktop browser. Studio opens with a paper discussion. Choose **New** to start a blank talk of the current kind. The Examples menu switches between the research talk and a separate music study. Add a cue for each speaking beat. Write a short headline, optional caption, percentage and speaker notes. In the music study, try five treatments at the same position in the talk. The selected style applies to the entire presentation.
 
@@ -72,7 +74,7 @@ Use **Add image** to give a cue its own image. A matching transparent foreground
 
 | Key | Action |
 | --- | --- |
-| 1 / 2 / 3 / 4 / 5 | Music study only · Cinematic, Editorial, Explanatory, Spatial, Hybrid |
+| 1 to 5 | Switch music treatments in order from Cinematic to Editorial, Explanatory, Spatial and Hybrid |
 | Space, → or click | Advance |
 | ← or click the left fifth | Reverse |
 | F / Home / End | Request fullscreen / First / Last |
@@ -104,4 +106,7 @@ npm run review -- checkout/index.html proof/first-review
 
 To render the continuous silent Checkout reel, install FFmpeg with libx264 and run `npm run video:checkout`. For other projects, use `npm run video -- player.html reel.mp4`.
 
-[Author a talk](AUTHORING.md) · [Extend the tools](CONTRIBUTING.md) · [Evaluate feedback](research/reviews/README.md) · [Review the evidence](research/evidence.md)
+- [Author a talk](AUTHORING.md)
+- [Extend the tools](CONTRIBUTING.md)
+- [Evaluate feedback](research/reviews/README.md)
+- [Review the evidence](research/evidence.md)

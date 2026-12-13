@@ -1,4 +1,4 @@
-# Presenting a paper · Give the room a question to answer
+# How to give the room a question to answer
 
 Begin with the comparison the audience needs to see. Decide what they already know, what you want them to be able to say afterward, and which figure could convince a skeptical listener. [MIT’s seminar planning exercise](https://mitcommlab.mit.edu/nse/wp-content/uploads/sites/4/2021/09/22.911Handout-PlanningYourTalk.pdf) is a useful starting point.
 

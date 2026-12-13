@@ -16,7 +16,7 @@ register('grouped', (root, data) => {
     </g>`;
   }
   root.innerHTML = `<svg width="1600" height="900" style="background:#f5f8fd;fill:#102546">
-    <text x="100" y="112" font-size="34">Illustrative lab data  ·  Calibration</text>
+    <text x="100" y="112" font-size="34">Illustrative calibration data</text>
     <text x="95" y="232" font-size="94" font-weight="700">Sample failures</text>
     ${row(0, 345)}${row(1, 520)}
     <g font-size="49"><text x="100" y="750" font-weight="700">No control group</text>

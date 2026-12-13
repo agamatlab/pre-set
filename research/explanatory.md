@@ -1,4 +1,4 @@
-# Explanatory · Let the audience predict the next mark
+# Explanatory design that invites a prediction
 
 Use this mode when someone has to understand a mechanism, compare quantities or see why an answer is surprising. A good pause gives the presenter a question worth asking.
 

@@ -2,7 +2,7 @@
 
 Two documented launch passages offer different ways to pose a research question. Use the first when several observations share a mechanism. Use the second when a method has to survive a harder test.
 
-## Apple · Let the audience make the connection
+## How Apple let the audience make the connection
 
 At Macworld in 2007, Steve Jobs established a history of earlier products. He introduced music, calls and the web separately, compressed the list as he repeated it, and paused for the audience to recognize a single device. A playful rotary-dial mockup preceded the real phone. Only then did he unpack the cost of fixed keyboards and explain touch. See the [Steve Jobs Archive transcript, Speech at Macworld](https://book.stevejobsarchive.com/) and [Apple’s launch release](https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/).
 
@@ -10,7 +10,7 @@ The [three-icon stage photograph](https://www.techtudo.com.br/noticias/2012/09/c
 
 **Borrow the structure.** Show three tightly cropped samples from the same phenomenon. Let the speaker name each without a paragraph of text. Ask what connects them. Pull back once to reveal their locations in the original figure. Only make a common-cause claim if the paper tests it.
 
-## Google · Increase the difficulty of the question
+## How Google raised the difficulty
 
 In [Sundar Pichai’s I/O 2024 remarks](https://blog.google/company-news/inside-google/message-ceo/google-io-2024-keynote-sundar-pichai/), Ask Photos begins with a parking problem. Someone needs their license plate number. The next example asks when a child learned to swim. A follow-up asks how her swimming changed. The tone shifts from a practical frustration to a personal story. The escalating tasks illustrate retrieval, chronology and interpretation. A launch demonstration alone cannot establish general accuracy.
 
@@ -38,7 +38,7 @@ Then show the authors’ measured comparison, task and limitations together. Do 
 
 For this science example, try an ivory page, graphite marks and a single dark amber point with a distinct outline. Keep the point treatment identical across trials. Use the bundled DM Sans for labels and reserve a heavier weight for the question. These are Stillpoint design choices. Recheck contrast on the actual projector.
 
-## Apple · Make the baseline explicit
+## How Apple made the baseline explicit
 
 In the [M4 MacBook Air announcement](https://www.apple.com/newsroom/2025/03/apple-introduces-the-new-macbook-air-with-the-m4-chip-and-a-sky-blue-color/), Apple introduces a finish, performance improvement and starting price. It shows the finish across camera angles, then names specific workloads. Its Excel comparison changes from up to 4.7 times as fast against an Intel model to up to 1.6 times against the M1 model. The baseline changes the story. These are Apple's own test claims.
 

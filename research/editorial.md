@@ -1,4 +1,4 @@
-# Editorial · Give a number the stage
+# Editorial design for a single number
 
 Start with the line a listener should remember on the walk home. In [Apple’s original iPod introduction](https://www.apple.com/newsroom/2001/10/23Apple-Presents-iPod/), a storage specification becomes a quantity of music a person can carry. That editorial choice works before the designer sets any type. On the album sleeve, a single track name can occupy the entire headline.
 

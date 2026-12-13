@@ -1,4 +1,4 @@
-# Motion study · What is the audience following?
+# What is the audience following?
 
 [Inspect twelve moments in the opening](Motion.png). In the player, press **3** for Explanatory, **Home** to return to its first cue, and **R** to replay the entrance. Advance once and reverse halfway through.
 
