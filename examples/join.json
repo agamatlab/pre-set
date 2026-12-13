@@ -1,0 +1,13 @@
+{
+  "data": { "title": "From individual checks to one pass", "count": 143, "columns": 15 },
+  "modes": ["join"],
+  "entranceMs": 0,
+  "replay": "transition",
+  "source": "Illustrative inspection process",
+  "cueTitles": ["Individual checks", "Inspection passed"],
+  "notes": [
+    "Each tile stands for one check in the inspection.",
+    "Once every check passes, we can issue one inspection pass."
+  ],
+  "durations": [1600]
+}

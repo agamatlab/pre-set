@@ -128,3 +128,55 @@ test('continuous timeline includes final pose once, passes one minute and escape
   assert.equal(schedule({...spec, entranceMs:0, durations:[1]}).total, 2);
   assert.equal(schedule({...spec, entranceMs:0, durations:[]}).total, 1);
 });
+
+test('a short row joins the same opaque surface without a jump or extra tiles', async t => {
+  const {folder} = fixture(t);
+  const file = join(folder, 'join.html');
+  execFileSync(process.execPath, ['scripts/build.mjs', 'examples/join.json', file, '--audience']);
+  const browser = await launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage({reducedMotion:'reduce', offline:true});
+  await page.goto(pathToFileURL(file).href);
+  await page.addStyleTag({content:'#controls{display:none!important}'});
+  const count = require('../examples/join.json').data.count;
+  assert.equal(await page.locator('#checks rect').count(), count);
+  const reversible = await page.evaluate(() => {
+    const face = document.querySelector('#screen g rect');
+    const sample = value => {
+      active.render(value);
+      if (face !== document.querySelector('#screen g rect') || getComputedStyle(face).opacity !== '1')
+        throw Error('Lost the face at ' + value);
+      return face.ownerSVGElement.outerHTML;
+    };
+    const times = [0, .26, .47, .6599, .66, .8, 1];
+    const frames = times.map(sample);
+    return [6, 5, 4, 3, 2, 1, 0, 5, 1, 3].every(i => sample(times[i]) === frames[i]);
+  });
+  assert(reversible);
+  for (const width of [960, 1600]) {
+    await page.setViewportSize({width, height:width * 9 / 16});
+    await page.evaluate(() => active.render(.6599));
+    const face = page.locator('#screen g rect');
+    assert.equal(await face.getAttribute('clip-path'), 'url(#checks)');
+    const joined = await page.screenshot();
+    await face.evaluate(el => el.setAttribute('clip-path', 'none'));
+    // Allow minor antialiasing differences, but catch even a one-pixel hole.
+    const peak = await page.evaluate(async urls => {
+      const [a, b] = await Promise.all(urls.map(async src => {
+        const img = new Image();
+        img.src = src;
+        await img.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = img.width;
+        canvas.height = img.height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0);
+        return ctx.getImageData(0, 0, img.width, img.height).data;
+      }));
+      let max = 0;
+      for (let i = 0; i < a.length; i++) max = Math.max(max, Math.abs(a[i] - b[i]));
+      return max;
+    }, [joined, await page.screenshot()].map(buf => 'data:image/png;base64,' + buf.toString('base64')));
+    assert(peak <= 8, 'Seam at width ' + width + ' with peak channel difference ' + peak);
+  }
+});
