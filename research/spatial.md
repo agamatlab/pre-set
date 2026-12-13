@@ -1,4 +1,4 @@
-# Spatial · Let the audience remember a place
+# Spatial design for a place the audience can remember
 
 Use this when a system has an overview worth returning to. Before drawing, answer one question. What will the audience see when we come back that they couldn't see at the start?
 

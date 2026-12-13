@@ -4,7 +4,9 @@ Run `npm run build` in the repository root first.
 
 Open `Checkout.html` and `Rehearsal.md` locally after building.
 
-[Read the script](talk.json) · [See all 15 stops](Overview.png) · [Inspect transitions](Sequence.png)
+- [Read the script](talk.json)
+- [See all 15 stops](Overview.png)
+- [Inspect transitions](Sequence.png)
 
 The [public demo](https://pres.amatlab.uk/) uses index.html with short cue titles. The local Checkout.html contains the full rehearsal notes. This is a design rehearsal. Double-click Checkout.command on macOS to launch the app, or open Checkout.html in a desktop browser. Select the slide number in the upper right to jump to any slide. Select an icon along the bottom to jump to a chapter. Press **F** to present, **Space** or **Right** to move forward, **Left** to reverse and **R** to replay the last transition. **H** puts notes on the audience screen. They are included in the file. The player follows the system reduced-motion preference.
 

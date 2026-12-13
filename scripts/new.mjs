@@ -16,7 +16,7 @@ const story = {
       { headline: 'One hour', caption: 'over four days', value: 60 },
     ],
   },
-  source: 'Illustrative arithmetic · four days at fifteen minutes each',
+  source: 'An example with four days at fifteen minutes each',
   modes: ['feature'],
   entranceMs: 0,
   replay: 'transition',

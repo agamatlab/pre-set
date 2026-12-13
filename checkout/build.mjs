@@ -16,7 +16,7 @@ const story = {
   entranceMs: 1080,
   replay: 'transition',
   durations,
-  source: 'ULB development replay  ·  ECE 445  ·  December 2026',
+  source: 'ULB development replay for ECE 445, December 2026',
   notes: talk.map(([title, sec, text]) => text),
 };
 writeFileSync(dir + 'story.json', JSON.stringify(story, null, 2) + '\n');
@@ -44,7 +44,6 @@ writeFileSync(
 const audience = structuredClone(story);
 audience.notes = audience.cueTitles;
 for (const key of ['hashes', 'stability']) delete audience.data[key];
-audience.source = 'ULB development replay  ·  ECE 445  ·  December 2026';
 writeFileSync(dir + 'audience.json', JSON.stringify(audience));
 execFileSync(process.execPath, ['../scripts/build.mjs', 'audience.json', 'index.html', '--audience'], { cwd: dir });
 const html = readFileSync(dir + 'index.html', 'utf8');

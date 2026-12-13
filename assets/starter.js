@@ -34,12 +34,17 @@ register('feature', (root, d) => {
     'letter-spacing': -6,
   });
   const subtitle = make('text', { x: 99, y: 548, fill: accent, 'font-size': 44 });
-  frame.append(title, subtitle);
+  const clip = make('clipPath', { id: 'clockLabel' });
+  const edge = make('rect', { x: 0, y: 0, width: 850 });
+  const label = make('g', { 'clip-path': 'url(#clockLabel)' });
+  clip.append(edge);
+  label.append(title, subtitle);
+  frame.append(clip, label);
   let selected = -1;
   return (p) => {
     const i = Math.floor(p),
       j = Math.min(i + 1, d.cues.length - 1),
-      t = smooth(p - i);
+      t = smooth((p - i - 0.18) / 0.64);
     const value = mix(d.cues[i].value, d.cues[j].value, t);
     ticks.forEach((el, k) => {
       el.setAttribute('stroke', value > k ? accent : paper);
@@ -56,7 +61,9 @@ register('feature', (root, d) => {
         if (width > 708) el.setAttribute('font-size', ((k ? 44 : 124) * 708) / width);
       });
     }
-    for (const el of [title, subtitle])
-      el.setAttribute('opacity', smooth((0.5 - Math.abs(p - next)) * 3));
+    // Swap copy only while the edge covers it. Keep the clock in view.
+    const remaining = smooth(1 - Math.abs(p - next) / 0.32);
+    edge.setAttribute('height', 310 * remaining);
+    edge.setAttribute('y', 300 + (p > next ? 310 * (1 - remaining) : 0));
   };
 });

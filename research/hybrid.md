@@ -1,4 +1,4 @@
-# Hybrid · Edit by narrative purpose
+# Combining styles to tell one story
 
 The team behind [Snow Fall](https://source.opennews.org/articles/how-we-made-snow-fall/) describes three different clocks. The introductory flyover gave readers time to get oriented. A small equipment explainer ran quickly. The avalanche followed actual elapsed time. They also removed motion that competed with the text. A presenter has a fourth clock, the moment they decide to move on.
 

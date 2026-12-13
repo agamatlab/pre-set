@@ -1,7 +1,7 @@
 const screenEl = document.getElementById('screen'),
   controls = document.getElementById('controls'),
   notes = document.getElementById('notes');
-document.title = story.data.title + ' · Stillpoint';
+document.title = story.data.title;
 const last = story.notes.length - 1;
 let active,
   p = 0,
@@ -34,7 +34,7 @@ function button(label, action, description) {
   controls.append(b);
   return b;
 }
-const choices = story.modes.map((m, i) => button(m, () => switchTo(m), i + 1 + ' · ' + m));
+const choices = story.modes.map((m, i) => button(m, () => switchTo(m), m + ' (key ' + (i + 1) + ')'));
 if (choices.length === 1) choices[0].hidden = true;
 else controls.append(document.createElement('i'));
 function icon(path, action, description) {

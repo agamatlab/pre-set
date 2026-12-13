@@ -39,8 +39,9 @@ register('feature', (root, data) => {
   return p => {
     const k = Math.round(p)
     line.textContent = data.cues[k].headline
-    line.style.opacity = smooth(1 - 2 * Math.abs(p - k))
-    line.style.transform = 'translateY(' + 55 * (k - p) + 'px)'
+    const cover = 100 * smooth(Math.abs(p - k) / 0.4)
+    const edge = p > k ? cover + '% 0 0' : '0 0 ' + cover + '%'
+    line.style.clipPath = 'inset(' + edge + ' 0)'
   }
 })
 ```
@@ -112,6 +113,8 @@ drawNavigation(p);
 Here the first advance fills one quarter of the first rail because the first cue accounts for 10 of its 40 planned seconds. The next advance completes that chapter and reaches the closing cue. The timeline measures the speech already delivered at each advance. It never drifts during a pause. The final rail completes on arrival. Omit weights for equal steps. Use one rail per stage. The helper reserves the IDs progress, pageDial, pageNo, arc, chapterN and elapsedN. See [Checkout’s renderer](checkout/modes/research.js) for the full integration.
 
 ### Design a handoff
+
+For a working two-stop example, run `npm run deck -- examples/join.json Join.html --audience`. Edit count and columns in [the story](examples/join.json) and rebuild. Use at least one full row. [The SVG renderer](examples/modes/join.js) keeps one face under the original marks and closes the missing part of the last row without adding a mark. Follow [the review steps](research/reviews/continuity.md) to check the join.
 
 Sketch five moments side by side. At the start, identify the outgoing object. At a quarter, retire details. At halfway, show a shape, position or light cue the eye can follow. At three quarters, reveal the new structure. At rest, include the evidence needed to speak. Adjust the timing freely. These are inspection points. The two ends need not move equally. For instance, a seam can close while the outside silhouette rounds.
 

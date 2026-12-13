@@ -17,6 +17,14 @@ const { chromium } = require('playwright'),
       if (/^https?:/.test(req.url())) errors.push(req.url());
     });
     await page.goto(pathToFileURL(path.resolve(process.argv[2] || 'Side-A.html')).href);
+    // Include the browser tab, source line, hidden controls and accessible names.
+    const labels = await page.evaluate(() => [
+      document.title, story.source, ...story.notes, ...(story.cueTitles || []),
+      ...Array.from(document.querySelectorAll('#controls button'), b =>
+        [b.textContent, b.title, b.getAttribute('aria-label')].join(' ')),
+    ]);
+    const separator = /[\u{b7}\u{2022}\u{22c5}]/u;
+    assert(!labels.some(label => separator.test(label)), 'Check player copy for dot separators');
     await page.addStyleTag({ content: '#controls{display:none!important}' });
     const out = process.argv[3];
     if (out) fs.mkdirSync(out, { recursive: true });
@@ -41,6 +49,8 @@ const { chromium } = require('playwright'),
           /NaN|undefined/.test(screenEl.textContent),
         ]);
         assert.deepEqual(state, [name, j, 1, false]);
+        const text = await page.locator('#screen').textContent();
+        assert.doesNotMatch(text, separator, name + ' cue ' + (j + 1));
         const publicCue = await page.evaluate(i =>
           story.audience ? (story.cueTitles?.[i] ?? 'Cue ' + (i + 1)) : null, j);
         if (publicCue !== null) {

@@ -1,5 +1,6 @@
 # Learning from a rehearsal
 
+- [Keeping one object in view](continuity.md) tests a partial grid, a clock and the copy around them.
 - [Checkout with fifteen cues](checkout.md) records how the design changed, the evidence for those decisions and what to try next.
 - [Calibration](calibration.md) isolates the timing of labels in a second subject.
 - [Evidence and limits](../evidence.md) distinguishes published results from hypotheses.
@@ -35,7 +36,9 @@ Keep a change that solves the problem without introducing a larger one. Adapt a 
 Copy this once per meaningful decision or group related revisions. Keep identifying details out of the shared record.
 
 ~~~md
-## YYYY-MM-DD • Topic and affected cues
+## Topic and affected cues
+
+**YYYY-MM-DD**
 - Audience task and constraint
 - Feedback, approved behavior and alternative tried
 - Observation and evidence, including anything untested

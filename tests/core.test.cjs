@@ -7,6 +7,27 @@ const {execFileSync} = require('node:child_process');
 const {schedule} = require('../scripts/lib/timing.cjs');
 const {launch, sampler} = require('../scripts/lib/player.cjs');
 
+test('authored copy uses words and layout instead of dot separators', () => {
+  // Scan project sources without requiring a Git checkout or a previous build.
+  const divider = /[\u00b7\u2022\u22c5]|&(?:middot|centerdot|bullet|#0*183|#x0*b7);|\\(?:u0*|x)b7\b/iu;
+  const files = fs.readdirSync('.').filter(name => name.endsWith('.md'));
+  for (const dir of ['agents', 'assets', 'checkout', 'examples', 'modes', 'research', 'scripts']) {
+    for (const name of fs.readdirSync(dir, {recursive:true})) {
+      if (name.startsWith('.') || !/\.(md|[cm]?js|css|json|svg|yaml|html)$/.test(name)) continue;
+      if (dir !== 'assets' && name.endsWith('.html')) continue;
+      if (dir === 'checkout' && ['story.json', 'audience.json', 'Rehearsal.md'].includes(name)) continue;
+      files.push(join(dir, name));
+    }
+  }
+  const errors = [];
+  for (const file of files) {
+    fs.readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
+      if (divider.test(line)) errors.push(file + ':' + (i + 1));
+    });
+  }
+  assert.deepEqual(errors, []);
+});
+
 function fixture(t) {
   const parent = resolve('proof');
   fs.mkdirSync(parent, {recursive:true});
@@ -106,4 +127,56 @@ test('continuous timeline includes final pose once, passes one minute and escape
   assert(metadata.includes('title=a\\;b\\=c'));
   assert.equal(schedule({...spec, entranceMs:0, durations:[1]}).total, 2);
   assert.equal(schedule({...spec, entranceMs:0, durations:[]}).total, 1);
+});
+
+test('a short row joins the same opaque surface without a jump or extra tiles', async t => {
+  const {folder} = fixture(t);
+  const file = join(folder, 'join.html');
+  execFileSync(process.execPath, ['scripts/build.mjs', 'examples/join.json', file, '--audience']);
+  const browser = await launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage({reducedMotion:'reduce', offline:true});
+  await page.goto(pathToFileURL(file).href);
+  await page.addStyleTag({content:'#controls{display:none!important}'});
+  const count = require('../examples/join.json').data.count;
+  assert.equal(await page.locator('#checks rect').count(), count);
+  const reversible = await page.evaluate(() => {
+    const face = document.querySelector('#screen g rect');
+    const sample = value => {
+      active.render(value);
+      if (face !== document.querySelector('#screen g rect') || getComputedStyle(face).opacity !== '1')
+        throw Error('Lost the face at ' + value);
+      return face.ownerSVGElement.outerHTML;
+    };
+    const times = [0, .26, .47, .6599, .66, .8, 1];
+    const frames = times.map(sample);
+    return [6, 5, 4, 3, 2, 1, 0, 5, 1, 3].every(i => sample(times[i]) === frames[i]);
+  });
+  assert(reversible);
+  for (const width of [960, 1600]) {
+    await page.setViewportSize({width, height:width * 9 / 16});
+    await page.evaluate(() => active.render(.6599));
+    const face = page.locator('#screen g rect');
+    assert.equal(await face.getAttribute('clip-path'), 'url(#checks)');
+    const joined = await page.screenshot();
+    await face.evaluate(el => el.setAttribute('clip-path', 'none'));
+    // Allow minor antialiasing differences, but catch even a one-pixel hole.
+    const peak = await page.evaluate(async urls => {
+      const [a, b] = await Promise.all(urls.map(async src => {
+        const img = new Image();
+        img.src = src;
+        await img.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = img.width;
+        canvas.height = img.height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0);
+        return ctx.getImageData(0, 0, img.width, img.height).data;
+      }));
+      let max = 0;
+      for (let i = 0; i < a.length; i++) max = Math.max(max, Math.abs(a[i] - b[i]));
+      return max;
+    }, [joined, await page.screenshot()].map(buf => 'data:image/png;base64,' + buf.toString('base64')));
+    assert(peak <= 8, 'Seam at width ' + width + ' with peak channel difference ' + peak);
+  }
 });

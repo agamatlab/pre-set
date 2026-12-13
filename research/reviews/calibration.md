@@ -1,6 +1,8 @@
 # When should labels arrive together?
 
-**12 December 2026** · A second test of the [Checkout advice](checkout.md) on a different subject. A speaker wants a lab audience to compare failure rates and remember that there was no control group. We used illustrative counts and held the design, final poses and 900 ms durations constant. The positions group failures for counting. They imply no pairing between runs.
+**12 December 2026**
+
+A second test of the [Checkout advice](checkout.md) on a different subject. A speaker wants a lab audience to compare failure rates and remember that there was no control group. We used illustrative counts and held the design, final poses and 900 ms durations constant. The positions group failures for counting. They imply no pairing between runs.
 
 **Grouped reveal.** At 450 ms, the dots, “4 of 40” and “10%” share the same emphasis.
 

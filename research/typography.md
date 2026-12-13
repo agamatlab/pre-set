@@ -1,6 +1,13 @@
-# Typography study · Side A
+# Typography for Side A
 
-[Compare the original and revised frames](Comparison.png) · [See the full sequence](../Proof.png)
+- [Compare the original and revised frames](Comparison.png)
+- [See the full sequence](../Proof.png)
+
+## Make a label readable in one glance
+
+Never use middle dots. If two fragments belong together, write one phrase such as “Illustrative calibration data”. If the reader needs to scan them separately, align them in distinct columns or put the secondary detail on a new line. Remove anything the speaker can cover without weakening the figure. Preserve units, populations and source credit.
+
+Read every label aloud. Check the browser tab, tooltips, accessible names, presenter cues, searchable appendix and exported handouts as well as the stage. Review imported labels before display. Keep raw records intact.
 
 ## Diagnosis
 
