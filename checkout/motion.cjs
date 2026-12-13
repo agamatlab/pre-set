@@ -31,7 +31,11 @@ const { chromium } = require('playwright'),
       13.82, 13.88, 13.95, 14,
     ];
     const shot = async (t) => {
-      await p.evaluate((n) => go(n, true), t);
+      await p.evaluate(async n => {
+        go(n, true);
+        // Let layout and painting finish before capturing an instantaneous seek.
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      }, t);
       return p.screenshot();
     };
     const frames = [];
