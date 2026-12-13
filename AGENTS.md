@@ -2,6 +2,10 @@
 
 Read [SKILL.md](SKILL.md) first for presentation work. Use [AUTHORING.md](AUTHORING.md) for implementation. This repository stands alone. Checkout is a rehearsal built from a frozen aggregate fixture. Keep external projects, private notes, credentials, machine-specific launchers and deployment settings out of shared examples. Build locally. Publish only on request.
 
+## House style
+
+Never use middle dots in project copy. Write a short phrase or separate fields with layout. Check headings, tab titles, controls, accessible names, notes, source labels, templates, preview images and exports. Preserve source data and format imported metadata at the presentation boundary.
+
 ## Every session with design feedback
 
 1. Identify the audience problem behind each suggestion. Find the affected cue or transition and note what the speaker already likes. Preserve that behavior.

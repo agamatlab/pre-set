@@ -20,6 +20,13 @@ For a concrete rehearsal, use [Heer and Robertson’s 2007 study of chart transi
 
 If you use invented points, label them illustrative. A live demonstration cannot establish that staging universally improves performance. Read the relevant experiment before describing an effect size or direction.
 
+## Rehearse the evidence
+
+1. Ask a technical newcomer to name the question, the baseline and what one mark means. Give them a worked example before the aggregate plot. Label illustrative scores separately from measured results.
+2. Ask a specialist which comparison could be misleading. Separate validation, held-out evaluation and time-ordered replay. Put the review budget and denominator next to the result. Identify training labels, fixed examples and test cases separately. Show variation across repeated draws and say what stayed fixed.
+3. Compare the strongest relevant baseline, the proposed method and each component on matched cases. Show the cost of a gain. A retrospective error map can explain a failure without being an input to the model. State that distinction. Keep failed trials, settings and a searchable inventory available for questions. Count comparisons separately from distinct models.
+4. Time each speaker with transitions and pauses. Agree on the exact handoff cue and leave a buffer. Rehearse with notes beside the figure or in a private overlay. Test the projector file separately, including the notes shortcut, and return from the appendix to the same cue.
+
 ## Edit for a live room
 
 - **Claim and evidence.** Draft one short sentence per finding. Read those sentences in order to check the argument. [Penn State’s assertion–evidence guide](https://writing.engr.psu.edu/assertion_evidence_EA.html) pairs each claim with visual support. Move the literature inventory, secondary analyses and derivations to backup material. Keep a method detail visible when it changes how to interpret the result.

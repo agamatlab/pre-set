@@ -1,5 +1,6 @@
 # Learning from a rehearsal
 
+- [Keeping one object in view](continuity.md) tests a partial grid, a clock and the copy around them.
 - [Checkout with fifteen cues](checkout.md) records how the design changed, the evidence for those decisions and what to try next.
 - [Calibration](calibration.md) isolates the timing of labels in a second subject.
 - [Evidence and limits](../evidence.md) distinguishes published results from hypotheses.

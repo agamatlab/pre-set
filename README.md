@@ -36,6 +36,10 @@ The waveform inside the record becomes a measure of how much of Side A has playe
 [Compare the five visual treatments](Proof.png)
 </details>
 
+## Try a transition
+
+Run `npm run deck -- examples/join.json Join.html --audience` and open `Join.html`. Advance to see individual inspection checks form one pass. Reverse halfway with the left arrow. [Change the tile count](examples/join.json) or [inspect the SVG](examples/modes/join.js).
+
 ## Open Studio
 
 After a fresh checkout, run `npm run build` with Node.js 20 or newer to generate the offline HTML files. Open them from disk. The [contributor guide](CONTRIBUTING.md) covers installation, verification and video export.

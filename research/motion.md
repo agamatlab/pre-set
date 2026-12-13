@@ -24,6 +24,12 @@ The first pass moved the title, ring and grid together. A viewer had no clear pr
 - Hold the text in place. When the claim changes, change the words before moving the evidence. For layered photos, hold the old photograph beneath the new one until the new layer covers the frame.
 - Hold the grain, lighting and palette steady during an explanation. If a flourish competes with the speaker, remove it. Honor reduced motion by showing the intended resting frame immediately.
 
+## When many marks become one object
+
+The [inspection study](reviews/continuity.md) joins an incomplete grid into one pass. Use the original outlines to clip a single painted surface. Close narrow seams before moving the camera quickly. Start rounding the perimeter while the gaps close and let details appear after the surface is continuous. Reverse by evaluating the same geometry at the earlier time.
+
+Keep a single focus through the exit. Let a curve shorten along its own path to a real endpoint while its axes clear locally. Move only the shared label when the units change. Use a finite waiting indicator while work is pending and settle it on a result. Reserve fades for cases where direct continuity, cropping or a clean cut would obscure the meaning.
+
 ## Verification
 
 Run `node scripts/check-motion.cjs` to check the opening, replay, interrupted reversal, waveform path continuity, idle hold, reduced motion and image overlap. The 101 samples verify path geometry. They cannot establish what a viewer actually followed. Rehearse with someone who has never seen the story and ask what they watched during the change.

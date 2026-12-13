@@ -3,6 +3,12 @@
 - [Compare the original and revised frames](Comparison.png)
 - [See the full sequence](../Proof.png)
 
+## Make a label readable in one glance
+
+Never use middle dots. If two fragments belong together, write one phrase such as “Illustrative calibration data”. If the reader needs to scan them separately, align them in distinct columns or put the secondary detail on a new line. Remove anything the speaker can cover without weakening the figure. Preserve units, populations and source credit.
+
+Read every label aloud. Check the browser tab, tooltips, accessible names, presenter cues, searchable appendix and exported handouts as well as the stage. Review imported labels before display. Keep raw records intact.
+
 ## Diagnosis
 
 The record had a material, a light source and a point of view. The labels could have belonged to any presentation. In the original Cinematic opening, the 120 px regular Georgia title inherited a generic layout. The caption was always 38 px, regardless of its role. A slide count, a track number and a time range each asked the audience to interpret what a number meant. Menlo counters and slash separators made that worse. Three modes introduced unrelated cyan, green and blue accents.
