@@ -27,6 +27,8 @@ const { chromium } = require('playwright'),
     const separator = /[\u{b7}\u{2022}\u{22c5}]/u;
     assert(!labels.some(label => separator.test(label)), 'Check player copy for dot separators');
     await page.addStyleTag({ content: '#controls{display:none!important}' });
+    // Capture the whole stage, even if this is a docked rehearsal file.
+    if (await page.locator('#notes').isVisible()) await page.keyboard.press('h');
     const out = process.argv[3];
     if (out) fs.mkdirSync(out, { recursive: true });
     const [names, n] = await page.evaluate(() => [story.modes, story.notes.length]);

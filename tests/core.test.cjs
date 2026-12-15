@@ -274,3 +274,50 @@ test('inspection waits for a press and exports the same continuous timeline', as
   await player.capture({position:1});
   assert.deepEqual(await player.capture({position:.66}), waiting);
 });
+
+test('rehearsal dock fits on both sides and never enters the public build', async t => {
+  const {folder} = fixture(t);
+  const file = join(folder, 'practice.html');
+  const build = (...args) => execFileSync(process.execPath,
+    ['scripts/build.mjs','examples/inspection.json',file,...args], {stdio:'pipe'});
+  assert.throws(() => build('--rehearse','--audience'), /either/);
+  build('--rehearse');
+  const browser = await launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage({offline:true,reducedMotion:'reduce'});
+  await page.goto(pathToFileURL(file).href);
+  const press = key => page.keyboard.press(key);
+  const fits = () => page.evaluate(() => {
+    const s = screenEl.getBoundingClientRect(), n = notes.getBoundingClientRect();
+    return s.left >= -.1 && s.top >= -.1 && s.right <= innerWidth + .1 && s.bottom <= innerHeight + .1 &&
+      (s.right <= n.left + .1 || s.left >= n.right - .1 || s.top >= n.bottom - .1 || s.bottom <= n.top + .1);
+  });
+  const panel = page.locator('#notes');
+  assert(await panel.isVisible());
+  assert(await fits());
+  await page.locator('#screen').click();
+  assert.match(await panel.innerText(), /Can we release/);
+  assert.doesNotMatch(await panel.innerText(), /checks passed/);
+  await press('x');
+  assert(await fits());
+  await press('d');
+  assert(!(await fits()));
+  await panel.getByText('Dock', {exact:true}).click();
+  await page.setViewportSize({width:390,height:844});
+  await page.waitForFunction(() => screenEl.getBoundingClientRect().top >= notes.offsetHeight - .1);
+  assert(await fits());
+  await press('x');
+  assert(await fits());
+  await press('s');
+  assert(!await panel.isVisible());
+  await press('Space');
+  await press('s');
+  assert.match(await panel.innerText(), /checks passed/);
+  build('--audience');
+  await page.reload();
+  assert(!await panel.isVisible());
+  await press('s');
+  assert(!await panel.isVisible());
+  assert.equal(await panel.locator('footer').count(),0);
+  assert.doesNotMatch(fs.readFileSync(file,'utf8'), /Can we release|All 143 checks passed/);
+});

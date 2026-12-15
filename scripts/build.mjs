@@ -6,8 +6,10 @@ import { dirname, join, resolve } from 'node:path';
 const base = fileURLToPath(new URL('../', import.meta.url));
 const args = process.argv.slice(2);
 const audience = args.includes('--audience');
+const rehearse = args.includes('--rehearse');
+if (audience && rehearse) throw Error('Choose either --rehearse or --audience');
 const [input = join(base, 'examples/side-a.json'), output = 'Presentation.html', mode] =
-  args.filter(arg => arg !== '--audience');
+  args.filter(arg => arg !== '--audience' && arg !== '--rehearse');
 const read = (path) => readFileSync(path, 'utf8');
 const story = JSON.parse(read(input));
 const check = (pass, msg) => {
@@ -116,13 +118,15 @@ const payload =
   read(join(base, 'assets/player.js'));
 check(!/<\/script/i.test(payload), 'Unexpected closing script tag');
 check(resolve(output) !== resolve(input) && output.endsWith('.html'), 'Choose an HTML output file');
+const rehearsalStyle = rehearse ? read(join(base, 'assets/rehearsal.css')) : '';
 writeFileSync(
   output,
   read(join(base, 'assets/player.html'))
     .replace(
       '</head>',
-      () => '<style>' + fontCSS() + read(join(base, 'assets/type.css')) + '</style></head>',
+      () => '<style>' + fontCSS() + read(join(base, 'assets/type.css')) + rehearsalStyle + '</style></head>',
     )
+    .replace('<body>', rehearse ? '<body class="rehearsal">' : '<body>')
     .replace('/* bundle */', () => payload),
 );
 console.log('Built ' + resolve(output));
