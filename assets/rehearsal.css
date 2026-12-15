@@ -1,0 +1,68 @@
+body.rehearsal {
+  background: #e6ebf4;
+  --panel: clamp(315px, 35vw, 640px);
+}
+.rehearsal #notes:not([hidden]) {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--panel);
+  max-height: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  padding: clamp(20px, 2.6vw, 46px);
+  border: none;
+  border-radius: 0;
+  background: linear-gradient(155deg, #101b36, #1a2b50);
+  color: #f7faff;
+  font-size: clamp(21px, 2.25vw, 46px);
+  letter-spacing: -.025em;
+  line-height: 1.34;
+  box-shadow: none;
+  user-select: text;
+}
+.rehearsal #notes small {
+  color: #ccdaf6;
+  font-size: clamp(14px, 1.15vw, 20px);
+  letter-spacing: normal;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+body.rehearsal #notes #legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: #aecaff !important;
+}
+.rehearsal #notes #legend span {font-weight: 480}
+.rehearsal #controls {background: #101b36f5}
+.rehearsal #notes footer {display: flex; flex-wrap: wrap; gap: 6px; margin-top: 24px}
+.rehearsal #notes button {
+  background: #fff1;
+  color: #ebf2ff;
+  padding: 8px 10px;
+  font-size: 14px;
+  text-transform: none;
+}
+.rehearsal #notes button:hover {background: #fff3}
+.rehearsal.flip #notes {left: auto; right: 0}
+.rehearsal.overlay #notes {
+  background: linear-gradient(to right, #101b36 0%, #101b36f7 75%, #101b3600);
+  width: calc(var(--panel) + 10vw);
+  padding-right: calc(10vw + 2.6vw);
+}
+.rehearsal.overlay.flip #notes {
+  background: linear-gradient(to left, #101b36 0%, #101b36f7 75%, #101b3600);
+  padding-left: calc(10vw + 2.6vw);
+  padding-right: 2.6vw;
+}
+@media (max-aspect-ratio: 1/1), (max-width: 660px) {
+  .rehearsal #notes:not([hidden]) {
+    width: 100%;
+    height: 46vh;
+    inset: auto 0 0;
+    padding: 20px 24px;
+    background: #101b36;
+  }
+  .rehearsal.flip #notes {top: 0; bottom: auto}
+}

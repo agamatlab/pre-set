@@ -99,7 +99,7 @@ function createNavigation(root, chapters, weights = story.notes.map(() => 1)) {
     picker.querySelectorAll('button')[Math.round(target)].focus();
   });
   return function drawNavigation(playhead) {
-    const currentPage = Math.round(playhead);
+    const currentPage = pauseAt.has(playhead) ? Math.ceil(playhead) : Math.round(playhead);
     const cue = Math.floor(playhead);
     const elapsed = cumulative[cue] + weights[cue] * smooth(playhead % 1);
     chapters.forEach(([first], i) => {

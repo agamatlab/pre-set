@@ -4,18 +4,22 @@ const { pathToFileURL } = require('node:url');
 const { resolve } = require('node:path');
 const fs = require('node:fs');
 const [source, dir, out] = process.argv.slice(2);
-const { modes, notes } = JSON.parse(fs.readFileSync(source, 'utf8'));
+const { modes, notes, pauses = [] } = JSON.parse(fs.readFileSync(source, 'utf8'));
 (async () => {
   const browser = await chromium.launch(process.env.CHROME ? { channel: 'chrome' } : {});
   try {
-    const columns = Math.min(notes.length, Number(process.argv[5]) || 5);
+    const columns = Math.min(notes.length + pauses.length, Number(process.argv[5]) || 5);
     const width = columns <= 3 ? 448 : 320;
     const page = await browser.newPage({
       viewport: { width: columns * (width + 8) + 32, height: 100 },
     });
     const rows = modes.map((name) => ({
       name,
-      images: notes.map((_, j) => pathToFileURL(resolve(dir, name + '-' + j + '.png')).href),
+      images: notes.flatMap((_, j) => {
+        const base = name + '-' + j;
+        const extra = pauses.filter(c => c.slide === j + 1).map((_, k) => base + '-pause-' + k);
+        return [...extra, base].map(file => pathToFileURL(resolve(dir, file + '.png')).href);
+      }),
     }));
     const html =
       '<!doctype html><meta charset="utf-8"><style>body{margin:16px;background:#181b20;color:#f5f0e8;font:14px system-ui}h2{font:500 14px system-ui;letter-spacing:2px;margin:18px 4px 10px}section{display:flex;flex-wrap:wrap}img{width:' +

@@ -135,7 +135,7 @@ function navigate(e) {
     return;
   if (['ArrowRight', 'ArrowLeft', ' '].includes(e.key)) {
     e.preventDefault();
-    select(index + (e.key === 'ArrowLeft' ? -1 : 1), true);
+    select(index + (e.key === 'ArrowLeft' ? -1 : 1), !(e.shiftKey && e.key !== ' '));
   }
 }
 addEventListener('keydown', navigate);

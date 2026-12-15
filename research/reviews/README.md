@@ -1,5 +1,6 @@
 # Learning from a rehearsal
 
+- [Let the speaker decide when to answer](live-rehearsal.md) compares an automatic result with a manual reveal, instant jumps and separate scripts.
 - [Offering a layout alternative](layout-options.md) covers when to preserve an approved design and how to compare a revision.
 - [Keeping one object in view](continuity.md) tests a partial grid, a clock and the copy around them.
 - [Checkout with fifteen cues](checkout.md) records how the design changed, the evidence for those decisions and what to try next.
@@ -18,7 +19,7 @@ npm run review -- checkout/index.html proof/before
 npm run review -- checkout/index.html proof/after
 ~~~
 
-Each folder has a Markdown worksheet, player fingerprint and numbered strips. The five samples per row help find competing focal points, early exits, collisions and changes of denominator. They can miss a flash between samples. Watch the live player at speed, reverse halfway, interrupt and advance again. Check a still and reduced motion. Ask a viewer where they looked and what changed without naming the intended focus. If no viewer is available, label the result a design judgment. Never infer comprehension from a passing browser test.
+Each folder has a Markdown worksheet, player fingerprint and numbered strips. Each manual step has its own row. The five samples per row help find competing focal points, early exits, collisions and changes of denominator. They can miss a flash between samples. Watch the live player at speed, reverse halfway, interrupt and advance again. Check a still and reduced motion. Ask a viewer where they looked and what changed without naming the intended focus. If no viewer is available, label the result a design judgment. Never infer comprehension from a passing browser test.
 
 ## What counts as better?
 

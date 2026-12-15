@@ -180,3 +180,150 @@ test('a short row joins the same opaque surface without a jump or extra tiles', 
     assert(peak <= 8, 'Seam at width ' + width + ' with peak channel difference ' + peak);
   }
 });
+
+test('live pauses keep their slide number, reverse, replay and allow instant jumps', async t => {
+  const {story, build} = fixture(t);
+  story.pauses = [
+    {slide:2, at:.35, title:'Predict', note:'PRIVATE_PREDICTION'},
+    {slide:2, at:.72, title:'Compare', note:'PRIVATE_COMPARISON'},
+    {slide:3, at:.52, title:'Observe', note:'PRIVATE_OBSERVATION'},
+  ];
+  const audience = build(), speaker = build(false);
+  assert.doesNotMatch(fs.readFileSync(audience, 'utf8'), /PRIVATE_|DO_NOT_PUBLISH/);
+  const browser = await launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage({offline:true, reducedMotion:'no-preference'});
+  page.setDefaultTimeout(4000);
+  const press = key => page.keyboard.press(key);
+  const at = pos => page.waitForFunction(x => p === x, pos);
+  const state = () => page.evaluate(() => [target, p, notes.querySelector('p').textContent]);
+  await page.goto(pathToFileURL(audience).href);
+  await press('Space');
+  await at(.35);
+  await page.waitForTimeout(180);
+  assert.deepEqual(await state(), [1,.35,'Predict']);
+  await press('1');
+  assert.deepEqual(await state(), [1,.35,'Predict']);
+  await page.getByRole('button', {name:'Next', exact:true}).click();
+  await at(.72);
+  await press('r');
+  await page.waitForFunction(() => p > .35 && p < .72);
+  await at(.72);
+  await press('ArrowLeft');
+  await at(.35);
+  await press('Shift+ArrowRight');
+  assert.deepEqual(await state(), [2,2,story.cueTitles[2]]);
+  await press('ArrowLeft');
+  await page.waitForFunction(() => p > 1.52 && p < 2);
+  await press('Shift+ArrowLeft');
+  assert.deepEqual(await state(), [1,1,story.cueTitles[1]]);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto(pathToFileURL(speaker).href + '#slide-2');
+  assert.deepEqual(await state(), [1,1,story.notes[1]]);
+  await press('ArrowLeft');
+  assert.deepEqual(await state(), [1,.72,'PRIVATE_COMPARISON']);
+  await press('ArrowLeft');
+  assert.deepEqual(await state(), [1,.35,'PRIVATE_PREDICTION']);
+  await press('ArrowLeft');
+  assert.deepEqual(await state(), [0,0,story.notes[0]]);
+  await press('Shift+ArrowRight');
+  assert.deepEqual(await state(), [1,1,story.notes[1]]);
+  await press('ArrowRight');
+  assert.deepEqual(await state(), [2,1.52,'PRIVATE_OBSERVATION']);
+});
+
+test('invalid pauses fail before writing a player', t => {
+  const {story, build} = fixture(t);
+  const cue = {slide:2, at:.5, note:'Wait', title:'Question'};
+  for (const pauses of [null, [null], [cue,cue], [{...cue, at:1}], [{...cue, slide:1}],
+    [{...cue, at:0}], [{...cue, title:''}], [{...cue, slide:4}], [cue, {...cue, at:.2}]]) {
+    story.pauses = pauses;
+    assert.throws(build, /pause/i);
+  }
+});
+
+test('inspection waits for a press and exports the same continuous timeline', async t => {
+  const {folder} = fixture(t);
+  const file = join(folder, 'inspection.html');
+  execFileSync(process.execPath, ['scripts/build.mjs', 'examples/inspection.json', file, '--audience']);
+  const browser = await launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage({offline:true, reducedMotion:'no-preference'});
+  await page.goto(pathToFileURL(file).href);
+  const ring = page.locator('.inspection');
+  const pose = () => ring.evaluate(n => [getComputedStyle(n).animationPlayState, getComputedStyle(n).transform]);
+  await page.keyboard.press('ArrowRight');
+  await page.waitForSelector('#screen[data-waiting]', {timeout:4000});
+  const [state, start] = await pose();
+  assert.equal(state, 'running');
+  await page.waitForTimeout(260);
+  assert.notEqual((await pose())[1], start);
+  assert.equal(await page.evaluate(() => p), .66);
+  assert.equal(await page.locator('#screen g path').isVisible(), false);
+  await page.keyboard.press('ArrowRight');
+  assert.equal((await pose())[0], 'paused');
+  await page.waitForFunction(() => p === 1);
+  assert.equal(await ring.isVisible(), false);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.keyboard.press('ArrowLeft');
+  assert.equal(await ring.isVisible(), true);
+  assert.equal((await pose())[0], 'paused');
+  const player = await sampler(browser, file, 'join', 480);
+  assert.equal(schedule(player.spec).total, 127);
+  assert.deepEqual(player.spec.pauses, [{slide:2, at:.66}]);
+  const review = join(folder, 'review');
+  execFileSync(process.execPath, ['scripts/review.cjs',file,review]);
+  const sheet = fs.readFileSync(join(review, 'review.md'), 'utf8');
+  assert(sheet.includes('Slide 2 step 1 | 1386 ms'));
+  assert(sheet.includes('Slide 2 step 2 | 714 ms'));
+  const waiting = await player.capture({position:.66});
+  await player.capture({position:1});
+  assert.deepEqual(await player.capture({position:.66}), waiting);
+});
+
+test('rehearsal dock fits on both sides and never enters the public build', async t => {
+  const {folder} = fixture(t);
+  const file = join(folder, 'practice.html');
+  const build = (...args) => execFileSync(process.execPath,
+    ['scripts/build.mjs','examples/inspection.json',file,...args], {stdio:'pipe'});
+  assert.throws(() => build('--rehearse','--audience'), /either/);
+  build('--rehearse');
+  const browser = await launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage({offline:true,reducedMotion:'reduce'});
+  await page.goto(pathToFileURL(file).href);
+  const press = key => page.keyboard.press(key);
+  const fits = () => page.evaluate(() => {
+    const s = screenEl.getBoundingClientRect(), n = notes.getBoundingClientRect();
+    return s.left >= -.1 && s.top >= -.1 && s.right <= innerWidth + .1 && s.bottom <= innerHeight + .1 &&
+      (s.right <= n.left + .1 || s.left >= n.right - .1 || s.top >= n.bottom - .1 || s.bottom <= n.top + .1);
+  });
+  const panel = page.locator('#notes');
+  assert(await panel.isVisible());
+  assert(await fits());
+  await page.locator('#screen').click();
+  assert.match(await panel.innerText(), /Can we release/);
+  assert.doesNotMatch(await panel.innerText(), /checks passed/);
+  await press('x');
+  assert(await fits());
+  await press('d');
+  assert(!(await fits()));
+  await panel.getByText('Dock', {exact:true}).click();
+  await page.setViewportSize({width:390,height:844});
+  await page.waitForFunction(() => screenEl.getBoundingClientRect().top >= notes.offsetHeight - .1);
+  assert(await fits());
+  await press('x');
+  assert(await fits());
+  await press('s');
+  assert(!await panel.isVisible());
+  await press('Space');
+  await press('s');
+  assert.match(await panel.innerText(), /checks passed/);
+  build('--audience');
+  await page.reload();
+  assert(!await panel.isVisible());
+  await press('s');
+  assert(!await panel.isVisible());
+  assert.equal(await panel.locator('footer').count(),0);
+  assert.doesNotMatch(fs.readFileSync(file,'utf8'), /Can we release|All 143 checks passed/);
+});

@@ -97,6 +97,35 @@ These options apply to CLI builds. Keep them beside notes in the story. Studio p
 
 Open a built player at `#slide-4` to start at the fourth stop, or `#explanatory` for a named treatment that the story bundles. An optional third positional argument to the builder selects the opening mode. Add `--audience` to replace notes with cueTitles or numbered fallbacks. A movie and a review take the built player and an optional mode name. Movie chapters use cueTitles or numbered fallbacks. The opening chapter is omitted if there is no opening interval and the first move starts at frame zero.
 
+### Pause for a prediction
+
+A pause adds a presenter action inside an incoming transition. Put `pauses` alongside `notes` in a CLI story. The following excerpt uses the [inspection example](examples/inspection.json).
+
+~~~json
+{
+  "pauses": [
+    {
+      "slide": 2,
+      "at": 0.66,
+      "title": "Inspection in progress",
+      "note": "The checks are complete. Can we release the batch yet?"
+    }
+  ]
+}
+~~~
+
+- `slide` counts from 1. Start at slide 2 or later. `at` is a fraction strictly between zero and one. List pauses in playback order. Several can belong to the same slide. The renderer receives `p = slide - 2 + at`. Choose a legible pose in every treatment and keep the answer hidden at that position.
+- The pause has a public `title` and private `note`. The ordinary slide note is spoken after the final reveal. Keep each prompt self-contained. A direct `#slide-2` link opens the complete slide. Press Left to step back to the question.
+- Normal navigation follows every speaking position. R replays the current part. Shift with Left or Right jumps to a complete neighboring slide. Reduced motion preserves the steps without the travel. Direct seeks such as `go(1, true)` select the completed second slide.
+- For a meaningful wait, `#screen[data-waiting]` matches only at a settled live pause with motion enabled. The [inspection renderer](examples/modes/join.js) pauses a CSS rotation on departure and closes the arc using the playhead. Keep ordinary comparisons still.
+- `scripts/check.cjs` captures the pauses alongside the full slides. `scripts/sheet.cjs` includes them in order. Motion reviews split a transition at each press. Movie timing and chapter numbering still follow `durations` and `cueTitles`. Include actual measurement units and avoid holding the viewer on a half-drawn value.
+
+### Practice and release
+
+Build a private player with `--rehearse`. S hides or shows the script, D switches between the dock and overlay, and X changes sides. The dock stacks on narrow screens. Use the dock to check the whole slide. Use the overlay to practice reading at a larger stage size. Neither option hides the notes from someone sharing your screen.
+
+Rebuild from the same source with `--audience` for the projector. The two flags are mutually exclusive. The audience build replaces slide notes with public titles and strips pause notes. Inspect every embedded data field, image and source separately. H shows the public title. Verify at least one private prompt and one final answer are absent from the HTML source. If a deck is already submitted, preserve that file and make any requested rehearsal changes in a separate copy.
+
 ### Reuse the chapter rail
 
 In a local renderer, append a stage-sized SVG to root. Call this once after the SVG exists. Each chapter is a zero-based start, a keyboard-accessible label and a trusted SVG path centered at zero. Give the first chapter start zero, then use strictly increasing indices. Use a small number of chapters and leave space along the bottom and upper right. The current styling assumes a light ground.
