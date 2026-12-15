@@ -37,6 +37,21 @@ if (story.entranceMs !== undefined)
   check(Number.isFinite(story.entranceMs) && story.entranceMs >= 0, 'Invalid entranceMs');
 if (story.replay !== undefined)
   check(['transition', 'entrance'].includes(story.replay), 'Invalid replay');
+if (story.pauses !== undefined) {
+  check(Array.isArray(story.pauses), 'Expected an array of pauses');
+  let previous = 0;
+  story.pauses = story.pauses.map(pause => {
+    const { slide, at, note, title } = pause ?? {};
+    const position = slide - 2 + at;
+    check(Number.isInteger(slide) && slide >= 2 && slide <= story.notes.length &&
+      Number.isFinite(at) && position > previous && position > slide - 2 && position < slide - 1,
+      'Order pauses by slide and fraction within its incoming transition');
+    check(typeof note === 'string' && note.trim() && typeof title === 'string' && title.trim(),
+      'Each pause needs a private note and a public title');
+    previous = position;
+    return audience ? {slide, at, title} : {slide, at, title, note};
+  });
+}
 if (audience) {
   story.notes = story.cueTitles || story.notes.map((_, i) => 'Cue ' + (i + 1));
   story.audience = true;

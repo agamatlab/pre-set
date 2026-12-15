@@ -180,3 +180,64 @@ test('a short row joins the same opaque surface without a jump or extra tiles', 
     assert(peak <= 8, 'Seam at width ' + width + ' with peak channel difference ' + peak);
   }
 });
+
+test('live pauses keep their slide number, reverse, replay and allow instant jumps', async t => {
+  const {story, build} = fixture(t);
+  story.pauses = [
+    {slide:2, at:.35, title:'Predict', note:'PRIVATE_PREDICTION'},
+    {slide:2, at:.72, title:'Compare', note:'PRIVATE_COMPARISON'},
+    {slide:3, at:.52, title:'Observe', note:'PRIVATE_OBSERVATION'},
+  ];
+  const audience = build(), speaker = build(false);
+  assert.doesNotMatch(fs.readFileSync(audience, 'utf8'), /PRIVATE_|DO_NOT_PUBLISH/);
+  const browser = await launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage({offline:true, reducedMotion:'no-preference'});
+  page.setDefaultTimeout(4000);
+  const press = key => page.keyboard.press(key);
+  const at = pos => page.waitForFunction(x => p === x, pos);
+  const state = () => page.evaluate(() => [target, p, notes.querySelector('p').textContent]);
+  await page.goto(pathToFileURL(audience).href);
+  await press('Space');
+  await at(.35);
+  await page.waitForTimeout(180);
+  assert.deepEqual(await state(), [1,.35,'Predict']);
+  await press('1');
+  assert.deepEqual(await state(), [1,.35,'Predict']);
+  await page.getByRole('button', {name:'Next', exact:true}).click();
+  await at(.72);
+  await press('r');
+  await page.waitForFunction(() => p > .35 && p < .72);
+  await at(.72);
+  await press('ArrowLeft');
+  await at(.35);
+  await press('Shift+ArrowRight');
+  assert.deepEqual(await state(), [2,2,story.cueTitles[2]]);
+  await press('ArrowLeft');
+  await page.waitForFunction(() => p > 1.52 && p < 2);
+  await press('Shift+ArrowLeft');
+  assert.deepEqual(await state(), [1,1,story.cueTitles[1]]);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto(pathToFileURL(speaker).href + '#slide-2');
+  assert.deepEqual(await state(), [1,1,story.notes[1]]);
+  await press('ArrowLeft');
+  assert.deepEqual(await state(), [1,.72,'PRIVATE_COMPARISON']);
+  await press('ArrowLeft');
+  assert.deepEqual(await state(), [1,.35,'PRIVATE_PREDICTION']);
+  await press('ArrowLeft');
+  assert.deepEqual(await state(), [0,0,story.notes[0]]);
+  await press('Shift+ArrowRight');
+  assert.deepEqual(await state(), [1,1,story.notes[1]]);
+  await press('ArrowRight');
+  assert.deepEqual(await state(), [2,1.52,'PRIVATE_OBSERVATION']);
+});
+
+test('invalid pauses fail before writing a player', t => {
+  const {story, build} = fixture(t);
+  const cue = {slide:2, at:.5, note:'Wait', title:'Question'};
+  for (const pauses of [null, [null], [cue,cue], [{...cue, at:1}], [{...cue, slide:1}],
+    [{...cue, at:0}], [{...cue, title:''}], [{...cue, slide:4}], [cue, {...cue, at:.2}]]) {
+    story.pauses = pauses;
+    assert.throws(build, /pause/i);
+  }
+});

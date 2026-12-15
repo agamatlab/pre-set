@@ -3,12 +3,27 @@ const screenEl = document.getElementById('screen'),
   notes = document.getElementById('notes');
 document.title = story.data.title;
 const last = story.notes.length - 1;
+// Slide numbers stay integral. A pause adds a speaking position inside a move.
+const pauseAt = new Map((story.pauses || []).map(cue => [cue.slide - 2 + cue.at, cue]));
+const stops = [...story.notes.keys(), ...pauseAt.keys()].sort((a, b) => a - b);
+let pause = null;
+function requestedPosition() {
+  return pause ? pause.slide - 2 + pause.at : target;
+}
+function advance(direction, instant = false) {
+  if (instant || !pauseAt.size) return go(target + direction, instant);
+  const next = stops.indexOf(requestedPosition()) + direction;
+  if (next >= 0 && next < stops.length) go(stops[next]);
+}
 let active,
   p = 0,
   target = 0,
   frame = 0,
   timer,
   current;
+function markPause() {
+  screenEl.toggleAttribute('data-waiting', Boolean(pause && p === requestedPosition() && !reduced.matches));
+}
 function fit() {
   screenEl.style.transform =
     'translate(-50%,-50%) scale(' + Math.min(innerWidth / 1600, innerHeight / 900) + ')';
@@ -41,9 +56,9 @@ function icon(path, action, description) {
   const b = button('', action, description);
   b.innerHTML = `<svg aria-hidden="true" style="display:block" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="${path}"/></svg>`;
 }
-icon('M20 12H4M11 5L4 12L11 19', () => go(target - 1), 'Previous');
+icon('M20 12H4M11 5L4 12L11 19', () => advance(-1), 'Previous');
 const statusButton = button('', toggleNotes, 'Notes and controls (H)');
-icon('M4 12H20M13 5L20 12L13 19', () => go(target + 1), 'Next');
+icon('M4 12H20M13 5L20 12L13 19', () => advance(1), 'Next');
 icon('M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15', fullscreen, 'Fullscreen (F)');
 async function fullscreen() {
   try {
@@ -59,9 +74,10 @@ function toggleNotes() {
   notes.hidden = !notes.hidden;
 }
 function labels() {
-  window.onCue?.(target);
+  if (pause) window.onCue?.(target, pause.at);
+  else window.onCue?.(target);
   statusButton.textContent = target + 1 + ' of ' + (last + 1);
-  notes.querySelector('p').textContent = story.notes[target];
+  notes.querySelector('p').textContent = pause ? (pause.note ?? pause.title) : story.notes[target];
   notes.querySelector('#source').textContent = story.source;
   notes.querySelector('#legend').textContent = story.audience ? 'Current cue' : 'Speaker notes';
   notes.querySelector('#source').hidden = !story.source;
@@ -73,6 +89,13 @@ function openingDuration() {
 }
 let entry = 1;
 function replayEntrance() {
+  if (pause || pauseAt.has(stops[stops.indexOf(target) - 1])) {
+    if (reduced.matches || p !== requestedPosition()) return;
+    const end = p;
+    go(stops[stops.indexOf(end) - 1], true);
+    go(end);
+    return;
+  }
   const entranceMs = openingDuration();
   if (!entranceMs || (story.replay ? story.replay === 'transition' : ['research', 'gallery', 'hybrid', 'invoice'].includes(current))) {
     if (!target || p !== target || reduced.matches) return;
@@ -99,21 +122,27 @@ function switchTo(name, animate = true) {
   screenEl.replaceChildren();
   current = name;
   active = mount(screenEl, name, story.data);
-  p = target;
-  entry = animate && openingDuration() && !reduced.matches ? 0 : 1;
+  p = requestedPosition();
+  entry = !pause && animate && openingDuration() && !reduced.matches ? 0 : 1;
   active.render(p, entry);
+  markPause();
   labels();
   if (entry < 1) go(p);
 }
 function go(n, instant = false) {
   n = Math.max(0, Math.min(last, n));
   cancelAnimationFrame(frame);
+  screenEl.removeAttribute('data-waiting');
+  pause = pauseAt.get(n);
+  n = Math.ceil(n);
   target = n;
+  const goal = pause ? requestedPosition() : target;
   labels();
   if (instant || reduced.matches) {
     entry = 1;
-    p = n;
+    p = goal;
     active.render(p, entry);
+    markPause();
     return;
   }
   const entranceMs = openingDuration();
@@ -121,15 +150,16 @@ function go(n, instant = false) {
   function step(now) {
     let delta = Math.max(0, now - prev);
     prev = now;
-    if (entry < 1) entry = clamp(entry + delta / (target === p ? entranceMs : Math.min(340, entranceMs)));
-    while (p !== target && delta > 0) {
-      const dir = Math.sign(target - p),
+    if (entry < 1) entry = clamp(entry + delta / (goal === p ? entranceMs : Math.min(340, entranceMs)));
+    while (p !== goal && delta > 0) {
+      const dir = Math.sign(goal - p),
         k = dir > 0 ? Math.floor(p) : Math.ceil(p) - 1;
       const end = dir > 0 ? k + 1 : k,
+        limit = dir > 0 ? Math.min(end, goal) : Math.max(end, goal),
         ms = story.durations[k],
-        need = Math.abs(end - p) * ms;
+        need = Math.abs(limit - p) * ms;
       if (delta >= need) {
-        p = end;
+        p = limit;
         delta -= need;
       } else {
         p += (dir * delta) / ms;
@@ -137,12 +167,13 @@ function go(n, instant = false) {
       }
     }
     active.render(p, entry);
-    if (p !== target || entry < 1) frame = requestAnimationFrame(step);
+    if (p !== goal || entry < 1) frame = requestAnimationFrame(step);
+    else markPause();
   }
   frame = requestAnimationFrame(step);
 }
 reduced.addEventListener('change', () => {
-  if (reduced.matches) go(target, true);
+  if (reduced.matches) go(requestedPosition(), true);
 });
 const initial = location.hash.slice(1);
 const jump = /^slide-([0-9]+)$/.exec(initial);
@@ -154,7 +185,7 @@ addEventListener('pointermove', (e) => {
 });
 screenEl.onclick = (e) => {
   if (!notes.hidden) toggleNotes();
-  else go(target + (e.clientX < innerWidth * 0.2 ? -1 : 1));
+  else advance(e.clientX < innerWidth * 0.2 ? -1 : 1);
 };
 addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
@@ -191,10 +222,10 @@ addEventListener('keydown', (e) => {
   if (e.target.tagName === 'BUTTON' && [' ', 'enter'].includes(k)) return;
   if (['arrowright', ' ', 'pagedown', 'enter'].includes(k)) {
     e.preventDefault();
-    go(target + 1);
+    advance(1, e.shiftKey && k === 'arrowright');
   }
   if (['arrowleft', 'pageup', 'backspace'].includes(k)) {
     e.preventDefault();
-    go(target - 1);
+    advance(-1, e.shiftKey && k === 'arrowleft');
   }
 });

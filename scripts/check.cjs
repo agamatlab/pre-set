@@ -20,6 +20,7 @@ const { chromium } = require('playwright'),
     // Include the browser tab, source line, hidden controls and accessible names.
     const labels = await page.evaluate(() => [
       document.title, story.source, ...story.notes, ...(story.cueTitles || []),
+      ...(story.pauses || []).flatMap(c => [c.title, c.note ?? '']),
       ...Array.from(document.querySelectorAll('#controls button'), b =>
         [b.textContent, b.title, b.getAttribute('aria-label')].join(' ')),
     ]);
@@ -29,6 +30,8 @@ const { chromium } = require('playwright'),
     const out = process.argv[3];
     if (out) fs.mkdirSync(out, { recursive: true });
     const [names, n] = await page.evaluate(() => [story.modes, story.notes.length]);
+    const pauses = await page.evaluate(() => story.pauses || []);
+    const before = slide => pauses.filter(c => c.slide === slide);
     const press = (k) => page.keyboard.press(k);
     for (const [i, name] of names.entries()) {
       await press('Home');
@@ -41,6 +44,12 @@ const { chromium } = require('playwright'),
       });
       assert.deepEqual(duplicateIds, [], 'Duplicate IDs in ' + name + ': ' + duplicateIds.join(', '));
       for (let j = 0; j < n; j++) {
+        for (const [index, cue] of before(j + 1).entries()) {
+          await press('ArrowRight');
+          assert.deepEqual(await page.evaluate(() => [p, target]), [j - 1 + cue.at, j]);
+          assert.equal(await page.locator('#notes p').textContent(), cue.note ?? cue.title);
+          if (out) await page.screenshot({path: path.join(out, name + '-' + j + '-pause-' + index + '.png')});
+        }
         if (j) await press('ArrowRight');
         const state = await page.evaluate(() => [
           current,
@@ -63,6 +72,10 @@ const { chromium } = require('playwright'),
         if (out) await page.screenshot({ path: path.join(out, name + '-' + j + '.png') });
       }
       for (let j = n - 2; j >= 0; j--) {
+        for (const cue of before(j + 2).reverse()) {
+          await press('ArrowLeft');
+          assert.equal(await page.evaluate(() => p), j + cue.at);
+        }
         await press('ArrowLeft');
         assert.equal(await page.evaluate(() => p), j);
       }
@@ -86,6 +99,10 @@ const { chromium } = require('playwright'),
       await press('ArrowLeft');
       await page.waitForFunction(() => p === 0);
       await press('Space');
+      for (const cue of before(2)) {
+        await page.waitForFunction(at => p === at, cue.at);
+        await press('Space');
+      }
       await page.waitForFunction(() => p === 1);
       await press('1');
       assert.equal(await page.evaluate(() => p), 1);
