@@ -270,6 +270,12 @@ test('inspection waits for a press and exports the same continuous timeline', as
   assert.equal((await pose())[0], 'paused');
   const player = await sampler(browser, file, 'join', 480);
   assert.equal(schedule(player.spec).total, 127);
+  assert.deepEqual(player.spec.pauses, [{slide:2, at:.66}]);
+  const review = join(folder, 'review');
+  execFileSync(process.execPath, ['scripts/review.cjs',file,review]);
+  const sheet = fs.readFileSync(join(review, 'review.md'), 'utf8');
+  assert(sheet.includes('Slide 2 step 1 | 1386 ms'));
+  assert(sheet.includes('Slide 2 step 2 | 714 ms'));
   const waiting = await player.capture({position:.66});
   await player.capture({position:1});
   assert.deepEqual(await player.capture({position:.66}), waiting);

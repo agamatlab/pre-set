@@ -16,13 +16,24 @@ async function review() {
     const {spec, capture} = await sampler(browser, file, mode, 480);
     const rows = [];
     if (spec.entranceMs) rows.push(['Opening', spec.entranceMs, entry => ({position: 0, entry})]);
-    spec.durations.forEach((ms, i) => rows.push([(i+1) + ' → ' + (i+2), ms, t => ({position: i+t})]));
+    // Give each press a complete strip, including the exact resting pose.
+    spec.durations.forEach((ms, i) => {
+      const points = spec.pauses.filter(c => c.slide === i + 2).map(c => c.at);
+      let from = 0;
+      for (const [k, to] of [...points, 1].entries()) {
+        const start = from;
+        const label = points.length ? 'Slide ' + (i+2) + ' step ' + (k+1) : (i+1) + ' → ' + (i+2);
+        rows.push([label, Math.round(ms * to) - Math.round(ms * start),
+          t => ({position: i + (t === 1 ? to : start + t * (to - start))})]);
+        from = to;
+      }
+    });
     if (!rows.length) rows.push(['Rest', 0, () => ({position: 0})]);
     const page = await browser.newPage({viewport: {width: 1700, height: 900}});
     const notes = ['# Review of ' + spec.title, '', 'Treatment **' + spec.mode + '**',
       '', 'Player SHA-256 ' + hash, '', 'Chromium ' + browser.version(), '',
       'Record who reviewed this, the audience, viewing conditions and the question to answer.',
-      'Each strip runs from left to right at 0%, 25%, 50%, 75% and 100% of the move.', '',
+      'Each strip runs from left to right at 0%, 25%, 50%, 75% and 100% of the move. Each manual step gets its own row. Durations exclude waiting for the speaker.', '',
       '| Move | Time | Evidence | Intended focus and observed distraction | Keep, adapt, drop or retest and why |',
       '| --- | --- | --- | --- | --- |'];
     // Paginate so the sheet stays readable even on a long talk.

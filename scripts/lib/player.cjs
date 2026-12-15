@@ -29,6 +29,7 @@ async function sampler(browser, file, mode, width = 1920) {
     await document.fonts.ready;
     return {
       mode: current, title: story.data.title, durations: story.durations,
+      pauses: (story.pauses || []).map(({slide, at}) => ({slide, at})),
       entranceMs: typeof openingDuration === 'function' ? openingDuration() : (story.entranceMs ?? 1080),
       titles: story.cueTitles || story.notes.map((_, i) => 'Cue ' + (i + 1)),
     };
