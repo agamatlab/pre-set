@@ -37,7 +37,7 @@ With the supplied timings, expect 1,441 frames at 60 fps, 1920 × 1080, about 24
 
 ~~~sh
 npm run new -- ../lab-talk
-npm run deck -- ../lab-talk/story.json ../lab-talk/speaker.html
+npm run deck -- ../lab-talk/story.json ../lab-talk/speaker.html --rehearse
 npm run deck -- ../lab-talk/story.json ../lab-talk/public.html --audience
 node scripts/check.cjs ../lab-talk/public.html ../lab-talk/holds
 npm run review -- ../lab-talk/public.html ../lab-talk/review-01
@@ -50,13 +50,13 @@ A skill user can point their agent at this repository’s SKILL.md. To install l
 
 ## Prove a change
 
-- `npm run test:core` creates disposable projects and tests the build contract, audience text, frame sampling, chapter weights, keyboard jumps, interruption and long durations.
+- `npm run test:core` creates disposable projects and tests the build contract, audience text, frame sampling, chapter weights, keyboard jumps, staged reveals, script layout, interruption and long durations.
 - `npm run test:studio` exercises the five treatments, type fitting, offline editing and exports, the research example and the illustration studies. Run `npm run build` first.
 - `npm run test:video` renders a temporary Checkout movie and verifies exact frame count, resolution, frame rate, silence, contiguous chapters and public titles. It leaves the existing movie alone.
 - `npm run test:checkout` verifies all fifteen stops, sampled reversal and live playback. The fresh frame sheet goes in proof/checkout. The reference sheet in checkout stays unchanged.
 - `npm run review -- Side-A.html proof/study-01 explanatory` generates a labeled, paginated review of one mode. Choose a new directory each time. Record a judgment using the [review procedure](research/reviews/README.md). Repeat for other modes as needed.
 
-For a distribution build, search for a known private sentence, inspect the source fields, check media metadata and open the file offline. Work from trusted local JavaScript. For project-specific redactions, prepare a dedicated public data object as in checkout/build.mjs. The general audience flag replaces the notes array only.
+For a distribution build, search for a known private sentence, inspect the source fields, check media metadata and open the file offline. Work from trusted local JavaScript. For project-specific redactions, prepare a dedicated public data object as in checkout/build.mjs. The audience flag replaces slide notes and removes pause notes. It leaves the renderer, source, public titles and custom data in the file.
 
 ## Work in small increments
 

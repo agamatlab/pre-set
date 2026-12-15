@@ -74,6 +74,17 @@ Use **Add image** to give a cue its own image. A matching transparent foreground
 
 **Save project** downloads an editable JSON file. **Open** restores one. **Export HTML** downloads the self-contained player including all notes and pictures. Keep a saved project before closing the tab. Edits live in memory.
 
+## Rehearse a question before showing the answer
+
+Build the same two-slide inspection example for practice and projection.
+
+~~~sh
+npm run deck -- examples/inspection.json Practice.html --rehearse
+npm run deck -- examples/inspection.json Inspection.html --audience
+~~~
+
+Open Practice.html. Press Space to gather the checks. Wait as long as you want, then press again to reveal the result. Use **S** to hide the script, **D** to switch between a dock and an overlay, and **X** to move it to the other side. The script is visible on the same screen. Share Inspection.html with the audience. [Author a pause](AUTHORING.md#pause-for-a-prediction) or [inspect the example](research/reviews/live-rehearsal.md).
+
 ## Present
 
 | Key | Action |
@@ -81,6 +92,7 @@ Use **Add image** to give a cue its own image. A matching transparent foreground
 | 1 to 5 | Switch music treatments in order from Cinematic to Editorial, Explanatory, Spatial and Hybrid |
 | Space, → or click | Advance |
 | ← or click the left fifth | Reverse |
+| Shift + ← or Shift + → | Jump instantly to the previous or next complete slide |
 | F / Home / End | Request fullscreen / First / Last |
 | R | Replay the entrance or the last research transition |
 | H | Toggle notes on the shared screen |
