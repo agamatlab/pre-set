@@ -27,6 +27,19 @@ If you use invented points, label them illustrative. A live demonstration cannot
 3. Compare the strongest relevant baseline, the proposed method and each component on matched cases. Show the cost of a gain. A retrospective error map can explain a failure without being an input to the model. State that distinction. Keep failed trials, settings and a searchable inventory available for questions. Count comparisons separately from distinct models.
 4. Time each speaker with transitions and pauses. Agree on the exact handoff cue and leave a buffer. Rehearse with notes beside the figure or in a private overlay. Test the projector file separately, including the notes shortcut, and return from the appendix to the same cue.
 
+## Explain a change in the numbers
+
+When a speaker asks why a number changed, trace both values back to their runs before revising the explanation. A useful rehearsal exercise is to cover the title and ask a colleague to name the population, metric and decision rule.
+
+- **Give each method a job.** Introduce a familiar baseline, the question it leaves open and the reason to try the next method. Explain one worked case before naming every variant. Keep a readable inventory for questions. When comparing two scoring rules, use the same example and positions, then change only the relationships being measured.
+- **Separate training from evaluation.** Specify which examples stayed in training, which were removed, and where outcomes informed preprocessing, selection or evaluation. A count of confirmed positive examples can be much smaller than the full training set. For repeated samples, report the variation and whether the evaluation cases stayed fixed.
+- **Explain rankings and decisions separately.** A score orders cases. A review rule selects cases. For a fixed review budget, name the fraction and population. For a live decision, show what earlier scores are available, when the threshold updates and why the actual alert rate can vary. Never imply that a live decision can see the rest of the day.
+- **Name the denominator.** In an illustrative inspection, three defects occur at ranks 1, 4 and 10 with no ties. Average precision is the mean of 1, 2/4 and 3/10, or 60%. Reviewing four items finds two defects. Precision at four is 50% and recall is two thirds. One ranking supports all three numbers. Mark the change of question before changing the graphic.
+- **Match the comparison to the claim.** Use the same population, split, preprocessing and budget to isolate a scoring change. When several things changed, describe the different evaluations and keep the causal explanation tentative. A time-ordered replay on previously inspected data is a development result. Say which future test is still needed.
+- **Show the tradeoff.** Let the audience read the gain before revealing the cost. For paired decisions, count both newly flagged cases and previously flagged cases that dropped out. An unchanged total can hide a different set of cases. Label separate chart scales and avoid inferring equal effect sizes from equal slopes.
+
+After a question, draft a short spoken bridge that fits the existing time slot. Keep the exact numbers and methodological detail available for follow-up. If a submitted figure needs correction, tell the speaker what to correct aloud and preserve the submitted artifact.
+
 ## Edit for a live room
 
 - **Claim and evidence.** Draft one short sentence per finding. Read those sentences in order to check the argument. [Penn State’s assertion–evidence guide](https://writing.engr.psu.edu/assertion_evidence_EA.html) pairs each claim with visual support. Move the literature inventory, secondary analyses and derivations to backup material. Keep a method detail visible when it changes how to interpret the result.
