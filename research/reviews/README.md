@@ -1,5 +1,6 @@
 # Learning from a rehearsal
 
+- [Offering a layout alternative](layout-options.md) covers when to preserve an approved design and how to compare a revision.
 - [Keeping one object in view](continuity.md) tests a partial grid, a clock and the copy around them.
 - [Checkout with fifteen cues](checkout.md) records how the design changed, the evidence for those decisions and what to try next.
 - [Calibration](calibration.md) isolates the timing of labels in a second subject.
