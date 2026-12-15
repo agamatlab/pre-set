@@ -241,3 +241,36 @@ test('invalid pauses fail before writing a player', t => {
     assert.throws(build, /pause/i);
   }
 });
+
+test('inspection waits for a press and exports the same continuous timeline', async t => {
+  const {folder} = fixture(t);
+  const file = join(folder, 'inspection.html');
+  execFileSync(process.execPath, ['scripts/build.mjs', 'examples/inspection.json', file, '--audience']);
+  const browser = await launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage({offline:true, reducedMotion:'no-preference'});
+  await page.goto(pathToFileURL(file).href);
+  const ring = page.locator('.inspection');
+  const pose = () => ring.evaluate(n => [getComputedStyle(n).animationPlayState, getComputedStyle(n).transform]);
+  await page.keyboard.press('ArrowRight');
+  await page.waitForSelector('#screen[data-waiting]', {timeout:4000});
+  const [state, start] = await pose();
+  assert.equal(state, 'running');
+  await page.waitForTimeout(260);
+  assert.notEqual((await pose())[1], start);
+  assert.equal(await page.evaluate(() => p), .66);
+  assert.equal(await page.locator('#screen g path').isVisible(), false);
+  await page.keyboard.press('ArrowRight');
+  assert.equal((await pose())[0], 'paused');
+  await page.waitForFunction(() => p === 1);
+  assert.equal(await ring.isVisible(), false);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.keyboard.press('ArrowLeft');
+  assert.equal(await ring.isVisible(), true);
+  assert.equal((await pose())[0], 'paused');
+  const player = await sampler(browser, file, 'join', 480);
+  assert.equal(schedule(player.spec).total, 127);
+  const waiting = await player.capture({position:.66});
+  await player.capture({position:1});
+  assert.deepEqual(await player.capture({position:.66}), waiting);
+});

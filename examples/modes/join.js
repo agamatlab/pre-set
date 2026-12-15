@@ -1,5 +1,5 @@
 // One continuous face seen through the changing outlines of the original marks.
-register('join', (root, { count, columns }) => {
+register('join', (root, { count, columns, waiting = false }) => {
   if (![count, columns].every(Number.isSafeInteger) || columns < 1 || count < columns)
     throw Error('Provide at least one full row of checks');
   const rows = Math.ceil(count / columns);
@@ -19,6 +19,17 @@ register('join', (root, { count, columns }) => {
   </svg>`;
   const clip = root.querySelector('clipPath'), tiles = clip.querySelectorAll('rect');
   const face = root.querySelector('g rect'), check = root.querySelector('path');
+  // Only a deliberate live wait turns the indicator. Pause the rotation on
+  // departure so the arc closes from its current angle without snapping back.
+  if (waiting) check.insertAdjacentHTML('afterend', `
+    <style>
+      @keyframes inspect { to { transform: rotate(360deg) } }
+      .inspection { transform-origin: 450px 280px; animation: inspect 1.2s linear infinite paused }
+      #screen[data-waiting] .inspection { animation-play-state: running }
+    </style>
+    <circle class="inspection" cx="450" cy="280" r="82" pathLength="1" fill="none"
+      stroke="white" stroke-linecap="round" stroke-width="15"/>`);
+  const ring = root.querySelector('.inspection');
   tiles.forEach((tile, i) => {
     tile.setAttribute('x', (i % columns) * dx);
     tile.setAttribute('y', Math.floor(i / columns) * dy);
@@ -37,7 +48,13 @@ register('join', (root, { count, columns }) => {
     });
     face.setAttribute('rx', 52 * smooth((p - 0.18) / 0.54));
     face.setAttribute('clip-path', close === 1 ? 'none' : 'url(#checks)');
-    const draw = smooth((p - 0.67) / 0.33);
+    if (ring) {
+      const arc = smooth((p - .52) / .14) * (1 - smooth((p - .66) / .12));
+      ring.setAttribute('visibility', arc ? 'visible' : 'hidden');
+      ring.setAttribute('stroke-dasharray', (arc * .72) + ' 1');
+      ring.setAttribute('stroke-width', 15 * arc);
+    }
+    const draw = waiting ? smooth((p - .77) / .23) : smooth((p - .67) / .33);
     check.setAttribute('visibility', draw ? 'visible' : 'hidden');
     check.setAttribute('stroke-dashoffset', 1 - draw);
   };

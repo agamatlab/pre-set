@@ -1,0 +1,21 @@
+{
+  "data": { "title": "Inspection in progress", "count": 143, "columns": 15, "waiting": true },
+  "modes": ["join"],
+  "entranceMs": 0,
+  "replay": "transition",
+  "source": "Illustrative inspection process",
+  "cueTitles": ["Individual checks", "Inspection passed"],
+  "notes": [
+    "Each tile represents one check on the production line.",
+    "All 143 checks passed. We can release this batch."
+  ],
+  "pauses": [
+    {
+      "slide": 2,
+      "at": 0.66,
+      "title": "Inspection in progress",
+      "note": "The checks are complete. Can we release the batch yet?"
+    }
+  ],
+  "durations": [2100]
+}
